@@ -909,11 +909,20 @@
       </div>
 
       <div class="card" style="text-align: center;">
-        <h3 style="margin: 0 0 8px 0; font-size: 1rem; color: var(--text);">⏱️ مذاكرة الإنجليزي (60 دقيقة)</h3>
-        <div style="font-size: 0.8rem; color: var(--subtext); margin-bottom: 12px;" id="bank-today-label">تاريخ اليوم: ...</div>
+        <h3 style="margin: 0 0 10px 0; font-size: 1rem; color: var(--text);">📅 تحديد اليوم وتسجيله يدوياً</h3>
+        <div style="font-size: 0.8rem; color: var(--subtext); margin-bottom: 8px;">اختر اليوم اللي عايز تنسب ليه الإنجاز أو تسجله بنفسك:</div>
+        <input type="date" id="bank-target-date" class="date-picker-input" style="width: 100%; margin-bottom: 10px;" onchange="changeBankTargetDate(this.value)">
+        <button id="bank-manual-log-btn" onclick="toggleBankDateLog()" class="add-btn" style="padding: 12px; font-size: 0.95rem; background: var(--accent);">
+          ✅ تسجيل هذا اليوم يدوياً
+        </button>
+      </div>
+
+      <div class="card" style="text-align: center;">
+        <h3 style="margin: 0 0 8px 0; font-size: 1rem; color: var(--text);">⏱️ ساعة مذاكرة الإنجليزي (60 دقيقة)</h3>
+        <div style="font-size: 0.8rem; color: var(--subtext); margin-bottom: 12px;" id="bank-today-label">اليوم المختار: ...</div>
 
         <div class="timer-display" id="bank-timer-display">60:00</div>
-        <div style="display:flex; gap:8px; justify-content:center; margin-bottom:6px;">
+        <div style="display:flex; gap:8px; justify-content:center; margin-bottom:6px; flex-wrap:wrap;">
           <button id="bank-timer-toggle-btn" onclick="toggleBankTimer()" class="add-btn" style="width:auto; padding:8px 16px; background:rgba(16, 185, 129, 0.2); border:1px solid var(--accent); color:var(--text);">
             ▶️ بدء الساعة
           </button>
@@ -939,7 +948,7 @@
       </div>
 
       <div class="card">
-        <h3 style="margin: 0 0 10px 0; font-size: 0.95rem; color: var(--text);">📅 سجل الأيام السابقة</h3>
+        <h3 style="margin: 0 0 10px 0; font-size: 0.95rem; color: var(--text);">📅 سجل الأيام المسجلة</h3>
         <div id="bank-history-list" style="max-height: 200px; overflow-y: auto;"></div>
       </div>
     </div>
@@ -1938,23 +1947,53 @@
       localStorage.setItem('life_app_bank_timer_state', JSON.stringify(bankTimerState));
     }
 
-    function postTimerToServiceWorker(type, payload = {}) {
-      if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
-        navigator.serviceWorker.controller.postMessage({ type, ...payload });
-      } else if ('serviceWorker' in navigator && navigator.serviceWorker.ready) {
-        navigator.serviceWorker.ready.then(reg => {
-          if (reg.active) {
-            reg.active.postMessage({ type, ...payload });
-          }
-        }).catch(() => {});
-      }
+    async function postTimerToServiceWorker(type, payload = {}) {
+      if (!('serviceWorker' in navigator)) return;
+      try {
+        if (navigator.serviceWorker.controller) {
+          navigator.serviceWorker.controller.postMessage({ type, ...payload });
+          return;
+        }
+        const reg = await navigator.serviceWorker.ready;
+        if (reg && reg.active) {
+          reg.active.postMessage({ type, ...payload });
+        }
+      } catch (e) {}
     }
 
-    function markBankDayCompleted(dateStr) {
-      const target = dateStr || currentDate || getLocalDateString(0);
-      if (!bankLogs[target]) {
-        bankLogs[target] = true;
+    function changeBankTargetDate(newDate) {
+      if (!newDate) return;
+      currentDate = newDate;
+      const mainDateInput = document.getElementById('selected-date');
+      const mainDateLabel = document.getElementById('display-date-label');
+      if (mainDateInput) mainDateInput.value = currentDate;
+      if (mainDateLabel) mainDateLabel.innerText = currentDate;
+      updateDailyWisdom();
+      renderDietTab();
+      renderEnglishTab();
+      renderBankTab();
+    }
+
+    function toggleBankDateLog() {
+      const dateStr = currentDate || getLocalDateString(0);
+      if (bankLogs[dateStr]) {
+        delete bankLogs[dateStr];
+      } else {
+        bankLogs[dateStr] = true;
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 45, spread: 55, origin: { y: 0.7 } });
+        }
+      }
+      localStorage.setItem('life_app_bank_logs', JSON.stringify(bankLogs));
+      renderBankTab();
+    }
+
+    function deleteBankLoggedDay(dateStr) {
+      if (!dateStr) return;
+      if (confirm(`هل تريد حذف تسجيل يوم ${dateStr}؟`)) {
+        delete bankLogs[dateStr];
         localStorage.setItem('life_app_bank_logs', JSON.stringify(bankLogs));
+        renderBankTab();
       }
     }
 
@@ -1969,7 +2008,7 @@
           const completedDate = bankTimerState.targetDate || currentDate || getLocalDateString(0);
           bankTimerState.endTime = null;
           saveBankTimerState();
-          onBankTimerCompleted(completedDate);
+          onBankTimerCompleted(completedDate, { triggerNotification: !document.hidden });
         }
       }
     }
@@ -1993,15 +2032,12 @@
       }
 
       if (autoStatusEl) {
-        const isCurrentDateDone = !!bankLogs[currentDate];
-        if (isCurrentDateDone && bankTimerState.remainingSeconds === 0) {
-          autoStatusEl.innerText = '✓ تم إتمام ساعة الإنجليزي وتسجيل اليوم تلقائياً';
-        } else if (bankTimerState.isRunning) {
-          autoStatusEl.innerText = '⏳ الساعة تعمل الآن وسيتم تسجيل اليوم وإرسال الإشعار تلقائياً عند الانتهاء';
-        } else if (isCurrentDateDone) {
-          autoStatusEl.innerText = '✓ تم تسجيل إنجاز هذا اليوم';
+        if (bankTimerState.isRunning) {
+          autoStatusEl.innerText = '⏳ الساعة تعمل الآن — وعند الانتهاء ستسجل اليوم الذي تحدده بنفسك';
+        } else if (bankTimerState.remainingSeconds === 0 && bankTimerState.notifiedDone) {
+          autoStatusEl.innerText = '✓ انتهت الساعة — اختر اليوم واضغط «تسجيل هذا اليوم يدوياً»';
         } else {
-          autoStatusEl.innerText = 'يتم تسجيل اليوم تلقائياً فور انتهاء 60 دقيقة';
+          autoStatusEl.innerText = 'التسجيل يدوي بالكامل — أنت من يحدد اليوم الذي يتم تسجيله';
         }
       }
     }
@@ -2026,50 +2062,53 @@
     async function sendBankCompletionNotification() {
       playCompletionSound();
       if (navigator.vibrate) {
-        navigator.vibrate([200, 100, 200]);
+        navigator.vibrate([250, 120, 250]);
       }
 
       const title = 'بنك مصر — انتهت ساعة المذاكرة 🎉';
-      const body = 'أتممت 60 دقيقة من مذاكرة الإنجليزي بنجاح وتم تسجيل يومك تلقائياً!';
+      const body = 'أتممت 60 دقيقة من مذاكرة الإنجليزي — ادخل لتحديد اليوم وتسجيله يدوياً.';
 
       if ('Notification' in window && Notification.permission === 'granted') {
-        if ('serviceWorker' in navigator && navigator.serviceWorker.ready) {
-          navigator.serviceWorker.ready.then(reg => {
+        if ('serviceWorker' in navigator) {
+          try {
+            const reg = await navigator.serviceWorker.ready;
             if (reg && typeof reg.showNotification === 'function') {
-              reg.showNotification(title, {
+              await reg.showNotification(title, {
                 body,
-                icon: 'icon.png',
-                badge: 'icon.png',
-                tag: 'bank-english-timer'
+                icon: './icon.png',
+                badge: './icon.png',
+                tag: 'bank-english-timer',
+                renotify: true,
+                requireInteraction: true,
+                vibrate: [250, 120, 250]
               });
-            } else {
-              new Notification(title, { body, icon: 'icon.png', tag: 'bank-english-timer' });
+              return;
             }
-          }).catch(() => {
-            new Notification(title, { body, icon: 'icon.png', tag: 'bank-english-timer' });
-          });
-        } else {
-          new Notification(title, { body, icon: 'icon.png', tag: 'bank-english-timer' });
+          } catch (e) {}
         }
+        try {
+          new Notification(title, { body, icon: './icon.png', tag: 'bank-english-timer' });
+        } catch (e) {}
       }
     }
 
-    function onBankTimerCompleted(completedDateStr) {
+    function onBankTimerCompleted(completedDateStr, opts = {}) {
       if (bankTimerInterval) {
         clearInterval(bankTimerInterval);
         bankTimerInterval = null;
       }
 
-      markBankDayCompleted(completedDateStr);
       postTimerToServiceWorker('CANCEL_BANK_TIMER');
 
       if (!bankTimerState.notifiedDone) {
         bankTimerState.notifiedDone = true;
         saveBankTimerState();
-        if (typeof confetti === 'function') {
-          confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 } });
+        if (opts.triggerNotification) {
+          if (typeof confetti === 'function') {
+            confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 } });
+          }
+          sendBankCompletionNotification();
         }
-        sendBankCompletionNotification();
       }
 
       renderBankTab();
@@ -2096,7 +2135,7 @@
           clearInterval(bankTimerInterval);
           bankTimerInterval = null;
         }
-        postTimerToServiceWorker('CANCEL_BANK_TIMER');
+        await postTimerToServiceWorker('CANCEL_BANK_TIMER');
         saveBankTimerState();
         updateBankTimerUI();
         return;
@@ -2110,10 +2149,11 @@
       const endTime = Date.now() + (bankTimerState.remainingSeconds * 1000);
       bankTimerState.isRunning = true;
       bankTimerState.endTime = endTime;
+      bankTimerState.notifiedDone = false;
       bankTimerState.targetDate = currentDate || getLocalDateString(0);
       saveBankTimerState();
 
-      postTimerToServiceWorker('SCHEDULE_BANK_TIMER', {
+      await postTimerToServiceWorker('SCHEDULE_BANK_TIMER', {
         endTime: endTime,
         targetDate: bankTimerState.targetDate
       });
@@ -2122,7 +2162,7 @@
       updateBankTimerUI();
     }
 
-    function resetBankTimer() {
+    async function resetBankTimer() {
       if (bankTimerInterval) {
         clearInterval(bankTimerInterval);
         bankTimerInterval = null;
@@ -2134,7 +2174,7 @@
         isRunning: false,
         notifiedDone: false
       };
-      postTimerToServiceWorker('CANCEL_BANK_TIMER');
+      await postTimerToServiceWorker('CANCEL_BANK_TIMER');
       saveBankTimerState();
       updateBankTimerUI();
     }
@@ -2164,11 +2204,28 @@
 
     function renderBankTab() {
       const todayLabel = document.getElementById('bank-today-label');
+      const targetDateInput = document.getElementById('bank-target-date');
+      const manualLogBtn = document.getElementById('bank-manual-log-btn');
       const streakCountEl = document.getElementById('bank-streak-count');
       const notesEl = document.getElementById('bank-notes-input');
       const historyList = document.getElementById('bank-history-list');
 
-      if (todayLabel) todayLabel.innerText = `تاريخ اليوم المحدد: ${currentDate}`;
+      if (targetDateInput && document.activeElement !== targetDateInput) {
+        targetDateInput.value = currentDate;
+      }
+      if (todayLabel) todayLabel.innerText = `اليوم المختار للتسجيل: ${currentDate}`;
+
+      const isSelectedLogged = !!bankLogs[currentDate];
+      if (manualLogBtn) {
+        if (isSelectedLogged) {
+          manualLogBtn.innerText = `✓ يوم ${currentDate} مسجل (اضغط لإلغاء التسجيل)`;
+          manualLogBtn.style.background = 'var(--primary)';
+        } else {
+          manualLogBtn.innerText = `✅ تسجيل يوم ${currentDate} يدوياً`;
+          manualLogBtn.style.background = 'var(--accent)';
+        }
+      }
+
       if (notesEl && document.activeElement !== notesEl) notesEl.value = bankNotes || '';
       updateBankTimerUI();
 
@@ -2187,7 +2244,10 @@
           row.className = 'expense-item-row';
           row.innerHTML = `
             <div style="font-size:0.85rem; font-weight:bold; color:var(--text);">📅 ${dateStr}</div>
-            <div style="font-size:0.85rem; color:var(--accent); font-weight:bold;">ساعة إنجليزي ✓</div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:0.85rem; color:var(--accent); font-weight:bold;">ساعة إنجليزي ✓</span>
+              <button onclick="deleteBankLoggedDay('${dateStr}')" style="background:none; border:none; color:#f43f5e; cursor:pointer; font-size:0.8rem;" title="حذف">✕</button>
+            </div>
           `;
           historyList.appendChild(row);
         });
@@ -2898,6 +2958,7 @@
 
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) {
+        postTimerToServiceWorker('CHECK_BANK_TIMER');
         syncBankTimerRemaining();
         renderBankTab();
       }
@@ -2907,7 +2968,6 @@
       navigator.serviceWorker.addEventListener('message', (event) => {
         const data = event.data || {};
         if (data.type === 'BANK_TIMER_FINISHED') {
-          markBankDayCompleted(data.targetDate);
           bankTimerState.remainingSeconds = 0;
           bankTimerState.isRunning = false;
           bankTimerState.endTime = null;
@@ -2936,12 +2996,15 @@
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').then((reg) => {
-        if (bankTimerState.isRunning && bankTimerState.endTime && reg.active) {
-          reg.active.postMessage({
-            type: 'SCHEDULE_BANK_TIMER',
-            endTime: bankTimerState.endTime,
-            targetDate: bankTimerState.targetDate || currentDate
-          });
+        if (bankTimerState.isRunning && bankTimerState.endTime) {
+          const targetWorker = reg.active || reg.waiting || reg.installing;
+          if (targetWorker) {
+            targetWorker.postMessage({
+              type: 'SCHEDULE_BANK_TIMER',
+              endTime: bankTimerState.endTime,
+              targetDate: bankTimerState.targetDate || currentDate
+            });
+          }
         }
       });
     }
