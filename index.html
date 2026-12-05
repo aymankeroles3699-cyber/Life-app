@@ -881,7 +881,7 @@
       <div class="card" style="display:flex; justify-content:space-around; text-align:center;">
         <div>
           <div style="font-size:0.8rem; color:var(--subtext);">🏆 أعلى رقم قياسي غير مسبوق</div>
-          <div style="font-size:1.2rem; font-weight:bold; color:var(--primary); margin-top:4px;" id="jesus-best-count">0 يوم</div>
+          <div style="font-size:1.2rem; font-weight:bold; color:var(--primary); margin-top:4px;" id="jesus-best-count">2 يوم</div>
         </div>
         <div>
           <div style="font-size:0.8rem; color:var(--subtext);">📅 تاريخ بداية التحدي</div>
@@ -1204,7 +1204,7 @@
 
     let jesusData = JSON.parse(localStorage.getItem('life_app_jesus_data')) || {
       startDate: getLocalDateString(0),
-      bestDays: 0,
+      bestDays: 2,
       bestStart: getLocalDateString(0),
       completedCount: 0,
       completedToday: false,
@@ -1219,8 +1219,11 @@
     if (!jesusData.bestStart) {
       jesusData.bestStart = jesusData.startDate;
     }
-    if (typeof jesusData.bestDays !== 'number' || jesusData.bestDays > jesusData.completedCount) {
-      jesusData.bestDays = jesusData.completedCount;
+    if (typeof jesusData.bestDays !== 'number' || isNaN(jesusData.bestDays)) {
+      jesusData.bestDays = 2;
+    }
+    if (jesusData.bestDays < 2 && jesusData.completedCount === 0 && jesusData.lastCompletedDate === null) {
+      jesusData.bestDays = 2;
     }
     if (jesusData.lastCompletedDate && jesusData.lastCompletedDate !== getLocalDateString(0)) {
       jesusData.completedToday = false;
@@ -1921,7 +1924,6 @@
       }
     }
 
-    /* الوظائف الخاصة بتابة بنك مصر (تلقائية بالكامل + إشعار مجدول عبر Service Worker) */
     const BANK_DURATION_SECONDS = 60 * 60;
     let bankTimerState = JSON.parse(localStorage.getItem('life_app_bank_timer_state')) || {
       remainingSeconds: BANK_DURATION_SECONDS,
