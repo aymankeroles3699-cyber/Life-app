@@ -576,6 +576,39 @@
       color: var(--text);
       border-color: rgba(255, 255, 255, 0.2);
     }
+
+    .spiritual-goal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--card-border);
+      padding: 11px 13px;
+      border-radius: 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .spiritual-goal-row.completed {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .spiritual-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .spiritual-stat-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -856,6 +889,61 @@
         <button id="jesus-check-btn" onclick="toggleJesusToday()" class="add-btn" style="padding: 12px; font-size: 0.95rem; background: var(--accent);">
           ✅ تسجيل إنجاز اليوم
         </button>
+      </div>
+
+      <!-- أهداف اليوم الروحية والتناول الأسبوعي -->
+      <div class="card" style="border-color: rgba(16, 185, 129, 0.35);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="margin: 0; color:var(--accent); font-size:1rem;">🕊️ أهداف اليوم الروحية</h3>
+          <span style="font-size:0.78rem; font-weight:bold; color:var(--primary);" id="jesus-daily-goals-progress">0/3 مكتملة</span>
+        </div>
+        <div style="font-size:0.78rem; color:var(--subtext); margin-bottom:12px;">
+          تاريخ اليوم المحدد: <span id="jesus-goals-date-label" style="color:var(--text); font-weight:bold;"></span>
+        </div>
+
+        <div id="goal-row-dawn" class="spiritual-goal-row" onclick="toggleJesusDailyGoal('dawn')">
+          <span style="font-size:0.9rem; font-weight:600;">🌅 صلاة باكر</span>
+          <span id="goal-badge-dawn" class="calm-badge pending">لم تُسجل</span>
+        </div>
+
+        <div id="goal-row-night" class="spiritual-goal-row" onclick="toggleJesusDailyGoal('night')">
+          <span style="font-size:0.9rem; font-weight:600;">🌙 صلاة النوم</span>
+          <span id="goal-badge-night" class="calm-badge pending">لم تُسجل</span>
+        </div>
+
+        <div id="goal-row-bible" class="spiritual-goal-row" onclick="toggleJesusDailyGoal('bible')">
+          <span style="font-size:0.9rem; font-weight:600;">📖 قراءة الإنجيل</span>
+          <span id="goal-badge-bible" class="calm-badge pending">لم تُسجل</span>
+        </div>
+
+        <div style="border-top:1px dashed var(--card-border); margin-top:14px; padding-top:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:0.9rem; font-weight:bold; color:var(--text);">🍷 التناول الأسبوعي (مرة في الأسبوع)</span>
+            <span style="font-size:0.72rem; color:var(--subtext);" id="jesus-week-range-label"></span>
+          </div>
+          <button id="jesus-communion-btn" onclick="toggleJesusWeeklyCommunion()" class="add-btn" style="padding:11px; font-size:0.88rem;">
+            لم يتم التناول هذا الأسبوع (0/1)
+          </button>
+        </div>
+
+        <div style="border-top:1px dashed var(--card-border); margin-top:14px; padding-top:12px;">
+          <div style="font-size:0.8rem; font-weight:bold; color:var(--subtext); margin-bottom:6px;">📊 مراقبة التزام الأسبوع الحالي:</div>
+          <div id="jesus-weekly-summary-text" style="font-size:0.82rem; color:var(--text); margin-bottom:8px;"></div>
+          <div class="spiritual-stats-grid">
+            <div class="spiritual-stat-box">
+              <div style="font-size:0.74rem; color:var(--subtext);">🌅 باكر</div>
+              <div style="font-size:0.95rem; font-weight:bold; color:var(--accent); margin-top:3px;" id="stat-week-dawn">0/7</div>
+            </div>
+            <div class="spiritual-stat-box">
+              <div style="font-size:0.74rem; color:var(--subtext);">🌙 النوم</div>
+              <div style="font-size:0.95rem; font-weight:bold; color:var(--accent); margin-top:3px;" id="stat-week-night">0/7</div>
+            </div>
+            <div class="spiritual-stat-box">
+              <div style="font-size:0.74rem; color:var(--subtext);">📖 الإنجيل</div>
+              <div style="font-size:0.95rem; font-weight:bold; color:var(--accent); margin-top:3px;" id="stat-week-bible">0/7</div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="card">
@@ -1192,6 +1280,8 @@
     let bankLogs = JSON.parse(localStorage.getItem('life_app_bank_logs')) || {};
     let bankNotes = localStorage.getItem('life_app_bank_notes') || '';
     let jesusNotes = localStorage.getItem('life_app_jesus_notes') || '';
+    let jesusDailyGoals = JSON.parse(localStorage.getItem('life_app_jesus_daily_goals')) || {};
+    if (!jesusDailyGoals || typeof jesusDailyGoals !== 'object') jesusDailyGoals = {};
     let recoveryNotes = JSON.parse(localStorage.getItem('life_app_recovery_notes')) || { triggers: '', coping: '' };
 
     let planningData = JSON.parse(localStorage.getItem('life_app_planning_data')) || {
@@ -1239,20 +1329,44 @@
     }
     localStorage.setItem('life_app_jesus_data', JSON.stringify(jesusData));
     
-    function getWeekRange(dateObj) {
-      const d = new Date(dateObj);
-      const day = d.getDay();
-      const sun = new Date(d);
-      sun.setDate(d.getDate() - day);
+    function getWeekBounds(dateStr) {
+      const base = dateStr ? new Date(dateStr + 'T00:00:00') : new Date();
+      if (isNaN(base.getTime())) {
+        const now = new Date();
+        return getWeekBounds(`${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`);
+      }
+      const day = base.getDay();
+      const sun = new Date(base);
+      sun.setDate(base.getDate() - day);
       const sat = new Date(sun);
       sat.setDate(sun.getDate() + 6);
-      
-      const format = (dt) => {
+
+      const toIso = (dt) => {
+        const y = dt.getFullYear();
         const m = String(dt.getMonth() + 1).padStart(2, '0');
-        const dayNum = String(dt.getDate()).padStart(2, '0');
-        return `${m}/${dayNum}`;
+        const dNum = String(dt.getDate()).padStart(2, '0');
+        return `${y}-${m}-${dNum}`;
       };
-      return `من الأحد (${format(sun)}) إلى السبت (${format(sat)})`;
+
+      const toShort = (dt) => {
+        const m = String(dt.getMonth() + 1).padStart(2, '0');
+        const dNum = String(dt.getDate()).padStart(2, '0');
+        return `${m}/${dNum}`;
+      };
+
+      return {
+        startIso: toIso(sun),
+        endIso: toIso(sat),
+        label: `من الأحد (${toShort(sun)}) إلى السبت (${toShort(sat)})`
+      };
+    }
+
+    function getWeekRange(dateObj) {
+      const d = new Date(dateObj);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const dayNum = String(d.getDate()).padStart(2, '0');
+      return getWeekBounds(`${y}-${m}-${dayNum}`).label;
     }
 
     let currentWeekKey = getWeekRange(new Date());
@@ -1263,6 +1377,9 @@
     } else {
       localStorage.setItem('life_app_weekly_tracker', JSON.stringify({ weekKey: currentWeekKey, tracker: weeklyTracker }));
     }
+
+    let jesusWeeklyCommunion = JSON.parse(localStorage.getItem('life_app_jesus_weekly_communion')) || {};
+    if (!jesusWeeklyCommunion || typeof jesusWeeklyCommunion !== 'object') jesusWeeklyCommunion = {};
 
     const dailyWisdoms = [
       { word: "التركيز والوضوح", type: "حكمة في تطوير الذات", def: "القدرة على توجيه انتباهك وإرادتك نحو الهدف الأساسي دون التشتت.", example: "حافظ على تركيزك على الأهداف طويلة المدى بدلاً من المشتتات المؤقتة." },
@@ -1366,6 +1483,7 @@
       renderDietTab();
       updateDailyWisdom();
       renderEnglishTab();
+      renderJesusTab();
       renderBankTab();
     }
 
@@ -1381,6 +1499,7 @@
       renderDietTab();
       updateDailyWisdom();
       renderEnglishTab();
+      renderJesusTab();
       renderBankTab();
     }
 
@@ -1971,6 +2090,7 @@
       updateDailyWisdom();
       renderDietTab();
       renderEnglishTab();
+      renderJesusTab();
       renderBankTab();
     }
 
@@ -2254,6 +2374,131 @@
       }
     }
 
+    function getJesusDailyGoalEntry(dateStr) {
+      const entry = jesusDailyGoals[dateStr];
+      return {
+        dawn: !!(entry && entry.dawn),
+        night: !!(entry && entry.night),
+        bible: !!(entry && entry.bible)
+      };
+    }
+
+    function toggleJesusDailyGoal(goalKey) {
+      if (!['dawn', 'night', 'bible'].includes(goalKey)) return;
+      const dateStr = currentDate || getLocalDateString(0);
+      const curr = getJesusDailyGoalEntry(dateStr);
+      const nextVal = !curr[goalKey];
+
+      jesusDailyGoals[dateStr] = {
+        ...curr,
+        [goalKey]: nextVal
+      };
+
+      localStorage.setItem('life_app_jesus_daily_goals', JSON.stringify(jesusDailyGoals));
+
+      if (nextVal && typeof confetti === 'function') {
+        confetti({ particleCount: 35, spread: 45, origin: { y: 0.7 } });
+      }
+
+      renderJesusDailyGoalsSection();
+    }
+
+    function toggleJesusWeeklyCommunion() {
+      const dateStr = currentDate || getLocalDateString(0);
+      const week = getWeekBounds(dateStr);
+      const currVal = !!jesusWeeklyCommunion[week.startIso];
+      const nextVal = !currVal;
+
+      jesusWeeklyCommunion[week.startIso] = nextVal;
+      localStorage.setItem('life_app_jesus_weekly_communion', JSON.stringify(jesusWeeklyCommunion));
+
+      if (nextVal && typeof confetti === 'function') {
+        confetti({ particleCount: 50, spread: 55, origin: { y: 0.7 } });
+      }
+
+      renderJesusDailyGoalsSection();
+    }
+
+    function renderJesusDailyGoalsSection() {
+      const dateStr = currentDate || getLocalDateString(0);
+      const dateLabelEl = document.getElementById('jesus-goals-date-label');
+      const progressEl = document.getElementById('jesus-daily-goals-progress');
+      const communionBtn = document.getElementById('jesus-communion-btn');
+      const weekRangeLabel = document.getElementById('jesus-week-range-label');
+      const summaryTextEl = document.getElementById('jesus-weekly-summary-text');
+
+      if (dateLabelEl) dateLabelEl.innerText = dateStr;
+
+      const dayGoals = getJesusDailyGoalEntry(dateStr);
+      const keys = ['dawn', 'night', 'bible'];
+      let completedTodayCount = 0;
+
+      keys.forEach((k) => {
+        const done = dayGoals[k];
+        if (done) completedTodayCount++;
+        const rowEl = document.getElementById(`goal-row-${k}`);
+        const badgeEl = document.getElementById(`goal-badge-${k}`);
+        if (rowEl) {
+          rowEl.classList.toggle('completed', done);
+        }
+        if (badgeEl) {
+          badgeEl.className = `calm-badge ${done ? 'done' : 'pending'}`;
+          badgeEl.innerText = done ? 'تم ✓' : 'لم تُسجل';
+        }
+      });
+
+      if (progressEl) {
+        progressEl.innerText = `${completedTodayCount}/3 مكتملة`;
+      }
+
+      const week = getWeekBounds(dateStr);
+      if (weekRangeLabel) {
+        weekRangeLabel.innerText = week.label;
+      }
+
+      const communionDone = !!jesusWeeklyCommunion[week.startIso];
+      if (communionBtn) {
+        if (communionDone) {
+          communionBtn.innerText = '✓ تم التناول هذا الأسبوع (1/1)';
+          communionBtn.style.background = 'var(--accent)';
+        } else {
+          communionBtn.innerText = 'لم يتم التناول هذا الأسبوع (0/1) — اضغط للتسجيل';
+          communionBtn.style.background = 'var(--primary)';
+        }
+      }
+
+      let dawnCount = 0;
+      let nightCount = 0;
+      let bibleCount = 0;
+
+      const startDt = new Date(week.startIso + 'T00:00:00');
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(startDt);
+        d.setDate(startDt.getDate() + i);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const dayNum = String(d.getDate()).padStart(2, '0');
+        const iso = `${y}-${m}-${dayNum}`;
+        const g = getJesusDailyGoalEntry(iso);
+        if (g.dawn) dawnCount++;
+        if (g.night) nightCount++;
+        if (g.bible) bibleCount++;
+      }
+
+      const dawnEl = document.getElementById('stat-week-dawn');
+      const nightEl = document.getElementById('stat-week-night');
+      const bibleEl = document.getElementById('stat-week-bible');
+      if (dawnEl) dawnEl.innerText = `${dawnCount}/7`;
+      if (nightEl) nightEl.innerText = `${nightCount}/7`;
+      if (bibleEl) bibleEl.innerText = `${bibleCount}/7`;
+
+      if (summaryTextEl) {
+        const totalWeekCheckmarks = dawnCount + nightCount + bibleCount;
+        summaryTextEl.innerHTML =
+          `إجمالي إنجازات الأسبوع: <strong>${totalWeekCheckmarks}/21</strong> • التناول: <strong>${communionDone ? 'تم ✓' : 'لم يتم بعد'}</strong>`;
+      }
+    }
+
     function getJesusMotivationMessage() {
       const messages = [
         "كل يوم بتثبت فيه هو نور وبركة في يومك! 🙏",
@@ -2358,6 +2603,7 @@
       if (startEl) startEl.innerText = jesusData.startDate;
       if (notesEl && document.activeElement !== notesEl) notesEl.value = jesusNotes || '';
 
+      renderJesusDailyGoalsSection();
       renderBadges(currentDays, 'jesus-badges-container');
     }
 
@@ -2921,6 +3167,8 @@
         bankNotes: bankNotes,
         jesus: jesusData,
         jesusNotes: jesusNotes,
+        jesusDailyGoals: jesusDailyGoals,
+        jesusWeeklyCommunion: jesusWeeklyCommunion,
         planning: planningData
       };
       const blob = new Blob([JSON.stringify(fullData, null, 2)], { type: 'application/json'});
@@ -2948,6 +3196,8 @@
           if (typeof imported.bankNotes === 'string') localStorage.setItem('life_app_bank_notes', imported.bankNotes);
           if (imported.jesus) localStorage.setItem('life_app_jesus_data', JSON.stringify(imported.jesus));
           if (typeof imported.jesusNotes === 'string') localStorage.setItem('life_app_jesus_notes', imported.jesusNotes);
+          if (imported.jesusDailyGoals) localStorage.setItem('life_app_jesus_daily_goals', JSON.stringify(imported.jesusDailyGoals));
+          if (imported.jesusWeeklyCommunion) localStorage.setItem('life_app_jesus_weekly_communion', JSON.stringify(imported.jesusWeeklyCommunion));
           if (imported.planning) localStorage.setItem('life_app_planning_data', JSON.stringify(imported.planning));
           alert('تم استرجاع البيانات بنجاح! 🎉');
           location.reload();
