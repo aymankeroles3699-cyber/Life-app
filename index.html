@@ -883,12 +883,9 @@
       <h2 style="margin-top: 0;">✝️ رحلة الشركة مع يسوع</h2>
 
       <div class="card" style="text-align:center; background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(30, 41, 59, 0.9)); border-color: rgba(16, 185, 129, 0.4);">
-        <div style="font-size:0.9rem; color:var(--subtext);">عدد أيام الثبات المستمر</div>
-        <div style="font-size:3.8rem; font-weight:bold; color:var(--accent); margin:6px 0;" id="jesus-days-count">0</div>
-        <div style="font-size:0.85rem; color:var(--text); font-weight:bold; margin-bottom: 14px;" id="jesus-motivation">كل يوم بتثبت فيه هو نور وبركة في يومك! 🙏</div>
-        <button id="jesus-check-btn" onclick="toggleJesusToday()" class="add-btn" style="padding: 12px; font-size: 0.95rem; background: var(--accent);">
-          ✅ تسجيل إنجاز اليوم
-        </button>
+        <div style="font-size:0.9rem; color:var(--subtext);">عدد أسابيع الثبات المستمر</div>
+        <div style="font-size:3.8rem; font-weight:bold; color:var(--accent); margin:6px 0;" id="jesus-weeks-count">0</div>
+        <div style="font-size:0.85rem; color:var(--text); font-weight:bold;" id="jesus-motivation">كل أسبوع بتثبت فيه هو نور وبركة في طريقك! 🙏</div>
       </div>
 
       <!-- أهداف اليوم الروحية والتناول الأسبوعي -->
@@ -969,7 +966,7 @@
       <div class="card" style="display:flex; justify-content:space-around; text-align:center;">
         <div>
           <div style="font-size:0.8rem; color:var(--subtext);">🏆 أعلى رقم قياسي غير مسبوق</div>
-          <div style="font-size:1.2rem; font-weight:bold; color:var(--primary); margin-top:4px;" id="jesus-best-count">2 يوم</div>
+          <div style="font-size:1.2rem; font-weight:bold; color:var(--primary); margin-top:4px;" id="jesus-best-count">0 أسبوع</div>
         </div>
         <div>
           <div style="font-size:0.8rem; color:var(--subtext);">📅 تاريخ بداية التحدي</div>
@@ -1301,34 +1298,6 @@
       localStorage.setItem('life_app_recovery_data', JSON.stringify(recoveryData));
     }
 
-    let jesusData = JSON.parse(localStorage.getItem('life_app_jesus_data')) || {
-      startDate: getLocalDateString(0),
-      bestDays: 2,
-      bestStart: getLocalDateString(0),
-      completedCount: 0,
-      completedToday: false,
-      lastCompletedDate: null
-    };
-    if (!jesusData.startDate) {
-      jesusData.startDate = getLocalDateString(0);
-    }
-    if (typeof jesusData.completedCount !== 'number') {
-      jesusData.completedCount = 0;
-    }
-    if (!jesusData.bestStart) {
-      jesusData.bestStart = jesusData.startDate;
-    }
-    if (typeof jesusData.bestDays !== 'number' || isNaN(jesusData.bestDays)) {
-      jesusData.bestDays = 2;
-    }
-    if (jesusData.bestDays < 2 && jesusData.completedCount === 0 && jesusData.lastCompletedDate === null) {
-      jesusData.bestDays = 2;
-    }
-    if (jesusData.lastCompletedDate && jesusData.lastCompletedDate !== getLocalDateString(0)) {
-      jesusData.completedToday = false;
-    }
-    localStorage.setItem('life_app_jesus_data', JSON.stringify(jesusData));
-    
     function getWeekBounds(dateStr) {
       const base = dateStr ? new Date(dateStr + 'T00:00:00') : new Date();
       if (isNaN(base.getTime())) {
@@ -1380,6 +1349,15 @@
 
     let jesusWeeklyCommunion = JSON.parse(localStorage.getItem('life_app_jesus_weekly_communion')) || {};
     if (!jesusWeeklyCommunion || typeof jesusWeeklyCommunion !== 'object') jesusWeeklyCommunion = {};
+
+    let jesusData = JSON.parse(localStorage.getItem('life_app_jesus_data')) || {
+      startDate: "2026-11-21",
+      bestWeeks: 0
+    };
+    if (!jesusData.startDate) jesusData.startDate = "2026-11-21";
+    if (typeof jesusData.bestWeeks !== 'number' || isNaN(jesusData.bestWeeks)) {
+      jesusData.bestWeeks = 0;
+    }
 
     const dailyWisdoms = [
       { word: "التركيز والوضوح", type: "حكمة في تطوير الذات", def: "القدرة على توجيه انتباهك وإرادتك نحو الهدف الأساسي دون التشتت.", example: "حافظ على تركيزك على الأهداف طويلة المدى بدلاً من المشتتات المؤقتة." },
@@ -2383,6 +2361,47 @@
       };
     }
 
+    function isWeekFullyCompleted(weekStartIso) {
+      if (!weekStartIso || !jesusWeeklyCommunion[weekStartIso]) return false;
+      const startDt = new Date(weekStartIso + 'T00:00:00');
+      if (isNaN(startDt.getTime())) return false;
+
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(startDt);
+        d.setDate(startDt.getDate() + i);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const dayNum = String(d.getDate()).padStart(2, '0');
+        const iso = `${y}-${m}-${dayNum}`;
+        const g = getJesusDailyGoalEntry(iso);
+        if (!g.dawn || !g.night || !g.bible) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function getJesusCompletedWeeksList() {
+      const weekStarts = new Set();
+      Object.keys(jesusWeeklyCommunion).forEach(k => {
+        if (jesusWeeklyCommunion[k]) weekStarts.add(k);
+      });
+      Object.keys(jesusDailyGoals).forEach(dateStr => {
+        if (dateStr) {
+          weekStarts.add(getWeekBounds(dateStr).startIso);
+        }
+      });
+
+      const minStart = jesusData.startDate || null;
+      return Array.from(weekStarts)
+        .filter(weekStartIso => (!minStart || weekStartIso >= minStart) && isWeekFullyCompleted(weekStartIso))
+        .sort();
+    }
+
+    function getJesusTotalWeeks() {
+      return getJesusCompletedWeeksList().length;
+    }
+
     function toggleJesusDailyGoal(goalKey) {
       if (!['dawn', 'night', 'bible'].includes(goalKey)) return;
       const dateStr = currentDate || getLocalDateString(0);
@@ -2400,7 +2419,7 @@
         confetti({ particleCount: 35, spread: 45, origin: { y: 0.7 } });
       }
 
-      renderJesusDailyGoalsSection();
+      renderJesusTab();
     }
 
     function toggleJesusWeeklyCommunion() {
@@ -2416,7 +2435,7 @@
         confetti({ particleCount: 50, spread: 55, origin: { y: 0.7 } });
       }
 
-      renderJesusDailyGoalsSection();
+      renderJesusTab();
     }
 
     function renderJesusDailyGoalsSection() {
@@ -2494,52 +2513,48 @@
 
       if (summaryTextEl) {
         const totalWeekCheckmarks = dawnCount + nightCount + bibleCount;
+        const weekComplete = isWeekFullyCompleted(week.startIso);
         summaryTextEl.innerHTML =
-          `إجمالي إنجازات الأسبوع: <strong>${totalWeekCheckmarks}/21</strong> • التناول: <strong>${communionDone ? 'تم ✓' : 'لم يتم بعد'}</strong>`;
+          `إجمالي إنجازات الأسبوع: <strong>${totalWeekCheckmarks}/21</strong> • التناول: <strong>${communionDone ? 'تم ✓' : 'لم يتم بعد'}</strong> • حالة الأسبوع: <strong>${weekComplete ? 'مكتمل ✓' : 'غير مكتمل'}</strong>`;
       }
     }
 
     function getJesusMotivationMessage() {
       const messages = [
-        "كل يوم بتثبت فيه هو نور وبركة في يومك! 🙏",
-        "الثبات في الشركة اليومية يبني سلاماً داخلياً يدوم! 🕊️",
-        "خطوة كل يوم تقربك أكتر وتقوّي قلبك وخطواتك! ✨",
+        "كل أسبوع بتثبت فيه هو نور وبركة في طريقك! 🙏",
+        "الثبات أسبوعاً بعد أسبوع يبني سلاماً داخلياً يدوم! 🕊️",
+        "خطوة كل أسبوع تقربك أكتر وتقوّي قلبك وخطواتك! ✨",
         "الاستمرارية مع ربنا بتدي لقلبك هدوء وثبات في كل وقت! 🌟",
-        "كل يوم جديد فرصة جديدة للنمو والشكر والرجاء! ✝️"
+        "كل أسبوع جديد فرصة جديدة للنمو والشكر والرجاء! ✝️"
       ];
       const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
       return messages[dayOfYear % messages.length];
     }
 
-    function getJesusTotalDays() {
-      return Math.max(0, jesusData.completedCount || 0);
-    }
+    function renderJesusWeeklyBadges(weeksCount, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = '';
 
-    function toggleJesusToday() {
-      const todayStr = getLocalDateString(0);
-      const isDoneToday = jesusData.completedToday && jesusData.lastCompletedDate === todayStr;
+      const milestones = [
+        { weeks: 1, label: 'أسبوع', icon: '🥉' },
+        { weeks: 2, label: 'أسبوعين', icon: '🥈' },
+        { weeks: 4, label: '4 أسابيع', icon: '🥇' },
+        { weeks: 8, label: '8 أسابيع', icon: '🏆' },
+        { weeks: 12, label: '12 أسبوع', icon: '💎' },
+        { weeks: 24, label: '24 أسبوع', icon: '👑' }
+      ];
 
-      if (isDoneToday) {
-        jesusData.completedCount = Math.max(0, (jesusData.completedCount || 0) - 1);
-        jesusData.completedToday = false;
-        jesusData.lastCompletedDate = null;
-      } else {
-        jesusData.completedCount = (jesusData.completedCount || 0) + 1;
-        jesusData.completedToday = true;
-        jesusData.lastCompletedDate = todayStr;
-        if (typeof confetti === 'function') {
-          confetti({ particleCount: 55, spread: 55, origin: { y: 0.7 } });
-        }
-      }
-
-      const currentDays = getJesusTotalDays();
-      if (currentDays > (jesusData.bestDays || 0)) {
-        jesusData.bestDays = currentDays;
-        jesusData.bestStart = jesusData.startDate;
-      }
-
-      localStorage.setItem('life_app_jesus_data', JSON.stringify(jesusData));
-      renderJesusTab();
+      milestones.forEach(m => {
+        const isUnlocked = weeksCount >= m.weeks;
+        const badgeDiv = document.createElement('div');
+        badgeDiv.className = `badge-item ${isUnlocked ? 'unlocked' : ''}`;
+        badgeDiv.innerHTML = `
+          <div style="font-size:1.5rem;">${m.icon}</div>
+          <div style="font-size:0.75rem; font-weight:bold; margin-top:4px; color:var(--text);">${m.label}</div>
+        `;
+        container.appendChild(badgeDiv);
+      });
     }
 
     function saveJesusNotes(showToast = false) {
@@ -2566,59 +2581,39 @@
     }
 
     function renderJesusTab() {
-      const todayStr = getLocalDateString(0);
-      if (jesusData.lastCompletedDate && jesusData.lastCompletedDate !== todayStr) {
-        jesusData.completedToday = false;
+      const currentWeeks = getJesusTotalWeeks();
+
+      if (currentWeeks > (jesusData.bestWeeks || 0)) {
+        jesusData.bestWeeks = currentWeeks;
+        localStorage.setItem('life_app_jesus_data', JSON.stringify(jesusData));
       }
 
-      const currentDays = getJesusTotalDays();
+      const bestWeeks = jesusData.bestWeeks || 0;
 
-      if (currentDays > (jesusData.bestDays || 0)) {
-        jesusData.bestDays = currentDays;
-        jesusData.bestStart = jesusData.startDate;
-      }
-      localStorage.setItem('life_app_jesus_data', JSON.stringify(jesusData));
-
-      const bestDays = jesusData.bestDays || 0;
-
-      const countEl = document.getElementById('jesus-days-count');
+      const countEl = document.getElementById('jesus-weeks-count');
       const motEl = document.getElementById('jesus-motivation');
-      const checkBtn = document.getElementById('jesus-check-btn');
       const bestEl = document.getElementById('jesus-best-count');
       const startEl = document.getElementById('jesus-start-date');
       const notesEl = document.getElementById('jesus-notes-input');
 
-      if (countEl) countEl.innerText = currentDays;
+      if (countEl) countEl.innerText = currentWeeks;
       if (motEl) motEl.innerText = getJesusMotivationMessage();
-      if (checkBtn) {
-        if (jesusData.completedToday) {
-          checkBtn.innerText = "✓ تم تسجيل إنجاز اليوم بنجاح! 🎉";
-          checkBtn.style.background = "var(--primary)";
-        } else {
-          checkBtn.innerText = "✅ تسجيل إنجاز اليوم";
-          checkBtn.style.background = "var(--accent)";
-        }
-      }
-      if (bestEl) bestEl.innerText = `${bestDays} يوم`;
+      if (bestEl) bestEl.innerText = `${bestWeeks} ${bestWeeks === 1 ? 'أسبوع' : 'أسابيع'}`;
       if (startEl) startEl.innerText = jesusData.startDate;
       if (notesEl && document.activeElement !== notesEl) notesEl.value = jesusNotes || '';
 
       renderJesusDailyGoalsSection();
-      renderBadges(currentDays, 'jesus-badges-container');
+      renderJesusWeeklyBadges(currentWeeks, 'jesus-badges-container');
     }
 
     function resetJesusStreak() {
       if (confirm('هل تريد إعادة ضبط التحدي والبدء من اليوم؟')) {
-        const currentDays = getJesusTotalDays();
-        if (currentDays > (jesusData.bestDays || 0)) {
-          jesusData.bestDays = currentDays;
-          jesusData.bestStart = jesusData.startDate;
+        const currentWeeks = getJesusTotalWeeks();
+        if (currentWeeks > (jesusData.bestWeeks || 0)) {
+          jesusData.bestWeeks = currentWeeks;
         }
 
         jesusData.startDate = getLocalDateString(0);
-        jesusData.completedCount = 0;
-        jesusData.completedToday = false;
-        jesusData.lastCompletedDate = null;
         localStorage.setItem('life_app_jesus_data', JSON.stringify(jesusData));
         renderJesusTab();
         alert('تم بدء تحدٍ جديد من اليوم بنجاح! 🙏');
@@ -3135,7 +3130,7 @@
 
     function renderReports() {
       const recoveryDays = getDailyDaysOnly(recoveryData.startDate);
-      const jesusDays = getJesusTotalDays();
+      const jesusWeeks = getJesusTotalWeeks();
       const bankStreak = calculateStreakFromLogs(bankLogs);
 
       const totalRecoveryEl = document.getElementById('total-recovery-streak');
@@ -3147,7 +3142,7 @@
         const totalOutfitsCount = Object.values(allOutfits).reduce((acc, s) => acc + (Array.isArray(s) ? s.length : 0), 0);
         monthlyEl.innerHTML = `
           🛡️ <strong>سجل التعافي:</strong> أنت في اليوم الـ <strong>${recoveryDays}</strong>.<br>
-          ✝️ <strong>الشركة مع يسوع:</strong> أنت في اليوم الـ <strong>${jesusDays}</strong>.<br>
+          ✝️ <strong>الشركة مع يسوع:</strong> إجمالي <strong>${jesusWeeks}</strong> ${jesusWeeks === 1 ? 'أسبوع' : 'أسابيع'} مكتملة.<br>
           🏦 <strong>بنك مصر:</strong> استمرارية <strong>${bankStreak}</strong> يوم متتالي.<br>
           👔 <strong>سجل الملابس:</strong> قمت بتسجيل <strong>${totalOutfitsCount}</strong> إطلالة.
         `;
