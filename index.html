@@ -986,13 +986,6 @@
     <div id="tab-bank" class="tab-content">
       <h2 style="margin-top: 0;">🏦 بنك مصر — التحضير اليومي</h2>
 
-      <div class="card" style="text-align: center; background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(16, 185, 129, 0.16)); border-color: rgba(99, 102, 241, 0.35);">
-        <span class="stage-pill">المرحلة الحالية: إنجليزي الإنترفيو (ساعة / يوم)</span>
-        <div style="font-size: 0.9rem; color: var(--subtext);">التزام المذاكرة اليومية المتتالية</div>
-        <div style="font-size: 3.2rem; font-weight: bold; color: var(--primary); margin: 6px 0;" id="bank-streak-count">0</div>
-        <div style="font-size: 0.85rem; color: var(--text); font-weight: bold;">أيام التزام متتالية! 🎯</div>
-      </div>
-
       <div class="card" style="text-align: center;">
         <h3 style="margin: 0 0 10px 0; font-size: 1rem; color: var(--text);">📅 تحديد اليوم وتسجيله يدوياً</h3>
         <div style="font-size: 0.8rem; color: var(--subtext); margin-bottom: 8px;">اختر اليوم اللي عايز تنسب ليه الإنجاز أو تسجله بنفسك:</div>
@@ -2304,7 +2297,6 @@
       const todayLabel = document.getElementById('bank-today-label');
       const targetDateInput = document.getElementById('bank-target-date');
       const manualLogBtn = document.getElementById('bank-manual-log-btn');
-      const streakCountEl = document.getElementById('bank-streak-count');
       const notesEl = document.getElementById('bank-notes-input');
       const historyList = document.getElementById('bank-history-list');
 
@@ -2326,8 +2318,6 @@
 
       if (notesEl && document.activeElement !== notesEl) notesEl.value = bankNotes || '';
       updateBankTimerUI();
-
-      if (streakCountEl) streakCountEl.innerText = calculateStreakFromLogs(bankLogs);
 
       if (historyList) {
         historyList.innerHTML = '';
