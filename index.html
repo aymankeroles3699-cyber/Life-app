@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Novara</title>
   <link rel="manifest" href="manifest.json">
-  
+
   <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
-  <meta name="theme-color" content="#090d16">
+  <meta name="theme-color" content="#071318">
 
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <style>
@@ -18,61 +18,61 @@
     }
 
     :root {
-      --bg: #0f172a;
-      --bg-gradient: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
-                      radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.15) 0px, transparent 50%);
-      --card-bg: rgba(30, 41, 59, 0.95);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --text: #f8fafc;
-      --subtext: #94a3b8;
-      --primary: #6366f1;
-      --primary-hover: #4f46e5;
-      --accent: #10b981;
-      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+      --bg: #071318;
+      --bg-gradient: radial-gradient(at 0% 0%, rgba(20, 184, 166, 0.16) 0px, transparent 52%),
+                      radial-gradient(at 100% 100%, rgba(56, 189, 248, 0.14) 0px, transparent 52%);
+      --card-bg: rgba(13, 31, 38, 0.94);
+      --card-border: rgba(94, 234, 212, 0.12);
+      --text: #f0fdfa;
+      --subtext: #8fb3bd;
+      --primary: #14b8a6;
+      --primary-hover: #0d9488;
+      --accent: #38bdf8;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
     }
 
     body.theme-sunrise {
-      --bg: #2a1b2d;
-      --bg-gradient: radial-gradient(at 0% 0%, rgba(251, 146, 60, 0.25) 0px, transparent 50%),
-                      radial-gradient(at 100% 100%, rgba(244, 63, 94, 0.2) 0px, transparent 50%);
-      --card-bg: rgba(45, 26, 48, 0.95);
-      --card-border: rgba(251, 146, 60, 0.15);
-      --primary: #f97316;
-      --primary-hover: #ea580c;
-      --accent: #f43f5e;
+      --bg: #131c22;
+      --bg-gradient: radial-gradient(at 0% 0%, rgba(45, 212, 191, 0.18) 0px, transparent 52%),
+                      radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.14) 0px, transparent 52%);
+      --card-bg: rgba(24, 38, 46, 0.95);
+      --card-border: rgba(251, 191, 36, 0.14);
+      --primary: #0ea5e9;
+      --primary-hover: #0284c7;
+      --accent: #2dd4bf;
     }
 
     body.theme-day {
-      --bg: #0f172a;
-      --bg-gradient: radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.2) 0px, transparent 50%),
-                      radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.2) 0px, transparent 50%);
-      --card-bg: rgba(30, 41, 59, 0.95);
-      --card-border: rgba(56, 189, 248, 0.15);
-      --primary: #0284c7;
-      --primary-hover: #0369a1;
-      --accent: #10b981;
+      --bg: #081820;
+      --bg-gradient: radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.2) 0px, transparent 52%),
+                      radial-gradient(at 100% 100%, rgba(20, 184, 166, 0.18) 0px, transparent 52%);
+      --card-bg: rgba(15, 36, 46, 0.95);
+      --card-border: rgba(56, 189, 248, 0.16);
+      --primary: #06b6d4;
+      --primary-hover: #0891b2;
+      --accent: #14b8a6;
     }
 
     body.theme-sunset {
-      --bg: #1e1b4b;
-      --bg-gradient: radial-gradient(at 0% 0%, rgba(217, 70, 239, 0.25) 0px, transparent 50%),
-                      radial-gradient(at 100% 100%, rgba(249, 115, 22, 0.2) 0px, transparent 50%);
-      --card-bg: rgba(30, 27, 75, 0.95);
-      --card-border: rgba(217, 70, 239, 0.15);
-      --primary: #a855f7;
-      --primary-hover: #9333ea;
-      --accent: #f97316;
+      --bg: #0b1924;
+      --bg-gradient: radial-gradient(at 0% 0%, rgba(20, 184, 166, 0.18) 0px, transparent 52%),
+                      radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.18) 0px, transparent 52%);
+      --card-bg: rgba(17, 36, 49, 0.95);
+      --card-border: rgba(45, 212, 191, 0.15);
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --accent: #38bdf8;
     }
 
     body.theme-night {
-      --bg: #090d16;
-      --bg-gradient: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
-                      radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.1) 0px, transparent 50%);
-      --card-bg: rgba(15, 23, 42, 0.95);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --primary: #6366f1;
-      --primary-hover: #4f46e5;
-      --accent: #10b981;
+      --bg: #061015;
+      --bg-gradient: radial-gradient(at 0% 0%, rgba(20, 184, 166, 0.14) 0px, transparent 52%),
+                      radial-gradient(at 100% 100%, rgba(56, 189, 248, 0.1) 0px, transparent 52%);
+      --card-bg: rgba(11, 25, 32, 0.96);
+      --card-border: rgba(148, 163, 184, 0.12);
+      --primary: #14b8a6;
+      --primary-hover: #0d9488;
+      --accent: #38bdf8;
     }
 
     html, body {
@@ -126,7 +126,7 @@
     }
 
     .date-card {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(30, 41, 59, 0.9));
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.18), rgba(13, 31, 38, 0.95));
       text-align: center;
     }
 
@@ -136,7 +136,7 @@
       border-radius: 12px;
       font-size: 1rem;
       font-weight: bold;
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(7, 19, 24, 0.85);
       color: var(--text);
       outline: none;
       width: 80%;
@@ -156,7 +156,7 @@
       padding: 8px 18px;
       border-radius: 12px;
       font-weight: bold;
-      color: white;
+      color: #041317;
       cursor: pointer;
       transition: background 0.3s;
     }
@@ -174,7 +174,7 @@
       border: 1px solid var(--card-border);
       border-radius: 12px;
       font-size: 0.95rem;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(7, 19, 24, 0.7);
       color: var(--text);
       outline: none;
       line-height: 1.5;
@@ -182,14 +182,14 @@
 
     button.add-btn {
       background: var(--primary);
-      color: white;
+      color: #041317;
       border: none;
       padding: 10px 16px;
       border-radius: 12px;
       font-weight: bold;
       cursor: pointer;
       transition: background 0.3s;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       width: 100%;
     }
 
@@ -202,7 +202,7 @@
     }
 
     .wardrobe-item-card {
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(7, 19, 24, 0.65);
       border: 1px solid var(--card-border);
       border-radius: 16px;
       padding: 10px;
@@ -226,31 +226,73 @@
       background: rgba(255,255,255,0.05);
     }
 
-    .unworn-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: var(--text);
-      padding: 7px 11px;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
+    .unworn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .unworn-photo-card {
+      background: rgba(7, 19, 24, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px;
+      padding: 8px;
+      text-align: center;
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .unworn-chip:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent);
+    .unworn-photo-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
     }
+
+    .unworn-photo-img {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      background: rgba(255,255,255,0.04);
+    }
+
     .unworn-meta {
-      font-size: 0.72rem;
-      color: #6ee7b7;
+      font-size: 0.7rem;
+      color: #7dd3fc;
+      margin-top: 2px;
+    }
+
+    .harmony-card {
+      background: rgba(7, 19, 24, 0.75);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .harmony-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .harmony-photos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .harmony-photo {
+      width: 100%;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
     }
 
     .day-session-row {
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(7, 19, 24, 0.7);
       border: 1px solid var(--card-border);
       border-radius: 12px;
       padding: 10px 12px;
@@ -267,7 +309,7 @@
       left: 8px;
       right: 8px;
       height: 68px;
-      background: #0f172a;
+      background: #071318;
       border: 1px solid var(--card-border);
       border-radius: 18px;
       display: flex;
@@ -280,7 +322,7 @@
       scroll-behavior: smooth;
       scrollbar-width: none;
       z-index: 9999;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75);
       padding: 0 8px;
     }
 
@@ -311,17 +353,17 @@
 
     .nav-btn.active {
       color: var(--primary);
-      background: rgba(99, 102, 241, 0.14);
+      background: rgba(20, 184, 166, 0.16);
     }
 
     .diet-hero-card {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(16, 185, 129, 0.25));
-      border: 1px solid rgba(99, 102, 241, 0.3);
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.22), rgba(56, 189, 248, 0.22));
+      border: 1px solid rgba(45, 212, 191, 0.32);
       border-radius: 20px;
       padding: 20px;
       text-align: center;
       margin-bottom: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
     }
 
     .diet-status-pill {
@@ -333,18 +375,18 @@
       margin-bottom: 10px;
     }
     .pill-home {
-      background: rgba(99, 102, 241, 0.25);
-      border: 1px solid var(--primary);
-      color: #a5b4fc;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid var(--accent);
+      color: #bae6fd;
     }
     .pill-fasting {
-      background: rgba(16, 185, 129, 0.25);
-      border: 1px solid var(--accent);
-      color: #34d399;
+      background: rgba(20, 184, 166, 0.22);
+      border: 1px solid var(--primary);
+      color: #99f6e4;
     }
 
     .fasting-countdown-card {
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      background: linear-gradient(135deg, rgba(13, 31, 38, 0.94), rgba(7, 19, 24, 0.98));
       border: 1px solid var(--card-border);
       border-radius: 20px;
       padding: 18px;
@@ -353,7 +395,7 @@
     }
 
     .weekly-tracker-container {
-      background: rgba(30, 41, 59, 0.85);
+      background: rgba(13, 31, 38, 0.9);
       border: 1px solid var(--card-border);
       border-radius: 20px;
       padding: 18px;
@@ -364,7 +406,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(15, 23, 42, 0.5);
+      background: rgba(7, 19, 24, 0.6);
       border: 1px solid var(--card-border);
       padding: 12px 14px;
       border-radius: 14px;
@@ -372,7 +414,7 @@
     }
 
     .cat-btn {
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(7, 19, 24, 0.7);
       border: 1px solid var(--card-border);
       color: var(--subtext);
       padding: 6px 12px;
@@ -383,14 +425,14 @@
     }
     .cat-btn.active {
       background: var(--primary);
-      color: white;
+      color: #041317;
       border-color: var(--primary);
     }
 
     .outfit-timeline-card {
       position: relative;
       padding: 16px;
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(7, 19, 24, 0.75);
       border: 1px solid var(--card-border);
       border-radius: 18px;
       margin-bottom: 14px;
@@ -418,7 +460,7 @@
     }
 
     .history-filter-btn {
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(7, 19, 24, 0.7);
       border: 1px solid var(--card-border);
       color: var(--subtext);
       padding: 6px 10px;
@@ -429,7 +471,7 @@
     }
     .history-filter-btn.active {
       background: var(--primary);
-      color: white;
+      color: #041317;
       border-color: var(--primary);
     }
 
@@ -440,7 +482,7 @@
       margin-top: 10px;
     }
     .badge-item {
-      background: rgba(15, 23, 42, 0.5);
+      background: rgba(7, 19, 24, 0.6);
       border: 1px solid var(--card-border);
       border-radius: 14px;
       padding: 12px 8px;
@@ -449,12 +491,12 @@
     }
     .badge-item.unlocked {
       opacity: 1;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(99, 102, 241, 0.2));
-      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.22), rgba(56, 189, 248, 0.2));
+      border-color: var(--primary);
     }
 
     .alloc-box {
-      background: rgba(15, 23, 42, 0.5);
+      background: rgba(7, 19, 24, 0.6);
       border: 1px solid var(--card-border);
       border-radius: 14px;
       padding: 12px;
@@ -465,7 +507,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(7, 19, 24, 0.65);
       border: 1px solid var(--card-border);
       padding: 10px 14px;
       border-radius: 12px;
@@ -474,28 +516,8 @@
 
     .save-status-badge {
       font-size: 0.75rem;
-      color: var(--accent);
+      color: var(--primary);
       font-weight: bold;
-    }
-
-    .stage-pill {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: bold;
-      background: rgba(99, 102, 241, 0.18);
-      border: 1px solid var(--primary);
-      color: #c7d2fe;
-      margin-bottom: 8px;
-    }
-
-    .timer-display {
-      font-size: 1.8rem;
-      font-weight: bold;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-      margin: 8px 0;
     }
 
     .calm-subnav {
@@ -506,7 +528,7 @@
 
     .calm-subbtn {
       flex: 1;
-      background: rgba(30, 41, 59, 0.7);
+      background: rgba(13, 31, 38, 0.75);
       border: 1px solid var(--card-border);
       color: var(--subtext);
       padding: 10px 8px;
@@ -518,7 +540,7 @@
     }
 
     .calm-subbtn.active {
-      background: rgba(99, 102, 241, 0.22);
+      background: rgba(20, 184, 166, 0.22);
       border-color: var(--primary);
       color: var(--text);
     }
@@ -533,7 +555,7 @@
     }
 
     .calm-item-card {
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(7, 19, 24, 0.6);
       border: 1px solid var(--card-border);
       border-radius: 16px;
       padding: 14px;
@@ -550,15 +572,15 @@
     }
 
     .calm-badge.pending {
-      background: rgba(99, 102, 241, 0.16);
-      color: #c7d2fe;
-      border: 1px solid rgba(99, 102, 241, 0.35);
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.35);
     }
 
     .calm-badge.done {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(20, 184, 166, 0.18);
+      color: #99f6e4;
+      border: 1px solid rgba(20, 184, 166, 0.38);
     }
 
     .calm-action-link {
@@ -574,14 +596,14 @@
 
     .calm-action-link:hover {
       color: var(--text);
-      border-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
     .spiritual-goal-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(7, 19, 24, 0.6);
       border: 1px solid var(--card-border);
       padding: 11px 13px;
       border-radius: 14px;
@@ -591,8 +613,8 @@
     }
 
     .spiritual-goal-row.completed {
-      border-color: rgba(16, 185, 129, 0.45);
-      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(20, 184, 166, 0.5);
+      background: rgba(20, 184, 166, 0.12);
     }
 
     .spiritual-stats-grid {
@@ -603,7 +625,7 @@
     }
 
     .spiritual-stat-box {
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(7, 19, 24, 0.6);
       border: 1px solid var(--card-border);
       border-radius: 12px;
       padding: 10px 6px;
@@ -618,19 +640,6 @@
     <!-- التابة الأولى: الرئيسية 🏠 -->
     <div id="tab-home" class="tab-content active">
       <h2 style="margin-top: 0;">🏠 الرئيسية</h2>
-
-      <div class="card" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(99, 102, 241, 0.15)); border-color: rgba(16, 185, 129, 0.3);">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span style="font-size:0.8rem; font-weight:bold; color:var(--accent);">💡 إلهام وحكمة اليوم</span>
-          <span style="font-size:0.75rem; color:var(--subtext);" id="vocab-date">اليوم</span>
-        </div>
-        <div style="font-size:1.1rem; font-weight:bold; color:var(--text);" id="vocab-word">التركيز والوضوح</div>
-        <div style="font-size:0.8rem; color:var(--subtext); font-style:italic;" id="vocab-type">• حكمة في تطوير الذات</div>
-        <div style="font-size:0.85rem; color:var(--text); margin-top:6px;" id="vocab-def">القدرة على توجيه انتباهك وإرادتك نحو الهدف الأساسي دون التشتت.</div>
-        <div style="font-size:0.8rem; color:var(--accent); margin-top:6px; border-top:1px dashed var(--card-border); padding-top:6px;" id="vocab-example">
-          "حافظ على تركيزك على الأهداف طويلة المدى بدلاً من المشتتات المؤقتة."
-        </div>
-      </div>
 
       <div class="card date-card">
         <h3 style="margin: 0 0 10px 0; color: var(--text);">📅 تحديد اليوم: <span id="display-date-label"></span></h3>
@@ -655,21 +664,21 @@
       </div>
 
       <div class="fasting-countdown-card">
-        <div style="font-size: 0.8rem; font-weight: bold; color: var(--accent); margin-bottom: 6px;">⏳ العد التنازلي للصيام</div>
+        <div style="font-size: 0.8rem; font-weight: bold; color: var(--primary); margin-bottom: 6px;">⏳ حالة ومواعيد الصيام</div>
         <div style="font-size: 1.25rem; font-weight: bold; color: var(--text); margin-bottom: 4px;" id="next-fasting-name">صوم الميلاد المجيد</div>
-        <div style="font-size: 0.85rem; color: var(--subtext);" id="next-fasting-date">📅 يبدأ في: 25 نوفمبر (43 يوماً)</div>
+        <div style="font-size: 0.85rem; color: var(--subtext);" id="next-fasting-date">جاري حساب المدة...</div>
       </div>
 
       <div class="weekly-tracker-container">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <h3 style="margin: 0; font-size: 1rem; color: var(--text);">📊 التتبع الأسبوعي</h3>
-          <span style="font-size: 0.75rem; color: var(--accent); background: rgba(16, 185, 129, 0.15); padding: 3px 8px; border-radius: 8px;">معدل (1 مرة/أسبوع)</span>
+          <span style="font-size: 0.75rem; color: var(--primary); background: rgba(20, 184, 166, 0.16); padding: 3px 8px; border-radius: 8px;">معدل (1 مرة/أسبوع)</span>
         </div>
 
-        <div id="week-range-label" style="font-size:0.8rem; color:var(--primary); font-weight:bold; margin-bottom:14px; background: rgba(99, 102, 241, 0.1); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--card-border); text-align: center;">
+        <div id="week-range-label" style="font-size:0.8rem; color:var(--accent); font-weight:bold; margin-bottom:14px; background: rgba(56, 189, 248, 0.1); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--card-border); text-align: center;">
           🗓️ الأسبوع الحالي: من الأحد (...) إلى السبت (...)
         </div>
-        
+
         <div class="weekly-rule-row">
           <span style="font-size: 0.85rem; font-weight: 500;">🍔 Cheat Meal</span>
           <button id="btn-takeaway" onclick="toggleWeeklyRule('takeaway')" class="add-btn" style="width: auto;">Not Used (0/1)</button>
@@ -684,7 +693,7 @@
           <span style="font-size: 0.85rem; font-weight: 500;">🥳 Weekly Outing</span>
           <button id="btn-outing" onclick="toggleWeeklyRule('outing')" class="add-btn" style="width: auto;">Not Used (0/1)</button>
         </div>
-        
+
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; border-top:1px solid var(--card-border); padding-top:10px;">
           <span style="font-size:0.75rem; color:var(--subtext);">* يبدأ الأسبوع كل يوم أحد</span>
           <button onclick="resetWeeklyTracker()" style="background:none; border:none; color:var(--subtext); font-size:0.75rem; cursor:pointer; text-decoration:underline;">إعادة ضبط العداد يدويًا</button>
@@ -696,7 +705,7 @@
     <div id="tab-outfit" class="tab-content">
       <h2 style="margin-top: 0;">👔 دولاب الملابس وإطلالة اليوم</h2>
 
-      <div class="card" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(30, 41, 59, 0.9)); border-color: rgba(99, 102, 241, 0.3);">
+      <div class="card" style="background: linear-gradient(135deg, rgba(20, 184, 166, 0.18), rgba(13, 31, 38, 0.95)); border-color: rgba(45, 212, 191, 0.3);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <span style="font-size:0.85rem; font-weight:bold; color:var(--primary);">✨ تحليلات الدولاب الذكية</span>
           <span style="font-size:0.75rem; color:var(--subtext);" id="outfit-total-count">0 إطلالة مدونة</span>
@@ -706,7 +715,7 @@
         </div>
       </div>
 
-      <div class="card" style="border-color: rgba(16, 185, 129, 0.35);">
+      <div class="card" style="border-color: rgba(56, 189, 248, 0.35);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
           <h3 style="margin: 0; color:var(--accent); font-size:1rem;">🔄 قطع محتاجة تتلبس</h3>
           <span style="font-size:0.72rem; color:var(--subtext);">اضغط لإضافتها للطقم</span>
@@ -714,7 +723,18 @@
         <div style="font-size:0.78rem; color:var(--subtext); margin-bottom:10px;">
           القطع اللي لسه متلبستش خالص أو مرّ عليها أكتر وقت من آخر لبسة:
         </div>
-        <div id="unworn-items-container" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        <div id="unworn-items-container" class="unworn-grid"></div>
+      </div>
+
+      <div class="card" style="border-color: rgba(20, 184, 166, 0.35);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <h3 style="margin: 0; color:var(--primary); font-size:1rem;">🎨 تناسق الألوان الذكي</h3>
+          <span style="font-size:0.72rem; color:var(--subtext);">اضغط لإضافة الطقم</span>
+        </div>
+        <div style="font-size:0.78rem; color:var(--subtext); margin-bottom:10px;">
+          ترشيحات متناسقة من صور ملابسك المرفوعة حسب الألوان (علوي + سفلي أو جاكت):
+        </div>
+        <div id="color-harmony-container"></div>
       </div>
 
       <div class="card">
@@ -722,7 +742,7 @@
           <span>✨ إطلالات يوم: <span id="outfit-date-label" style="color:var(--primary);"></span></span>
           <button onclick="clearCurrentOutfitInput()" style="background:none; border:none; color:var(--subtext); font-size:0.75rem; cursor:pointer; text-decoration:underline;">مسح الحقل</button>
         </h3>
-        
+
         <div style="display:flex; gap:8px; margin-bottom:10px;">
           <select id="outfit-place-select" style="flex:1;">
             <option value="Church">⛪ الكنيسة (Church)</option>
@@ -736,7 +756,7 @@
 
         <textarea id="outfit-input" rows="2" placeholder="اكتب أو اضغط على أي قطعة من دولابك (مثلاً: قميص أبيض + بنطلون جينز)..."></textarea>
 
-        <button class="add-btn" onclick="addDayOutfitSession()" style="margin-top:10px; padding:11px; background:var(--accent);">
+        <button class="add-btn" onclick="addDayOutfitSession()" style="margin-top:10px; padding:11px;">
           ➕ حفظ الإطلالة لهذا اليوم
         </button>
 
@@ -746,23 +766,23 @@
       <div class="card">
         <h3 style="margin: 0 0 10px 0;">➕ إضافة قطعة جديدة بصورتها</h3>
         <div class="input-group">
-          <input type="text" id="wardrobe-item-input" placeholder="اسم القطعة (مثال: قميص أبيض، جينز...)">
-          
+          <input type="text" id="wardrobe-item-input" placeholder="اسم القطعة (مثال: قميص أبيض، جينز، جاكت كحلي...)">
+
           <div style="display:flex; gap:8px; align-items:center;">
             <select id="wardrobe-category-select" style="flex:1;">
               <option value="top">👕 علوي</option>
               <option value="bottom">👖 سفلي</option>
               <option value="shoes">👟 أحذية</option>
-              <option value="accessory">⌚ أخرى</option>
+              <option value="accessory">🧥 جاكت / أخرى</option>
             </select>
-            
-            <label style="background:rgba(99, 102, 241, 0.2); border:1px solid var(--primary); padding:10px 14px; border-radius:12px; cursor:pointer; font-size:0.85rem; font-weight:bold; color:var(--text); white-space:nowrap;">
+
+            <label style="background:rgba(20, 184, 166, 0.18); border:1px solid var(--primary); padding:10px 14px; border-radius:12px; cursor:pointer; font-size:0.85rem; font-weight:bold; color:var(--text); white-space:nowrap;">
               📷 صورة القطعة
               <input type="file" id="wardrobe-image-file" accept="image/*" style="display:none;" onchange="previewImageName(this)">
             </label>
           </div>
-          <div id="image-file-name" style="font-size:0.75rem; color:var(--accent);"></div>
-          
+          <div id="image-file-name" style="font-size:0.75rem; color:var(--primary);"></div>
+
           <button class="add-btn" onclick="addWardrobeItemWithImage()" style="margin-top:4px; padding:12px;">حفظ القطعة في الدولاب</button>
         </div>
 
@@ -772,7 +792,7 @@
           <button class="cat-btn" id="filter-top" onclick="filterWardrobe('top')">👕 علوي</button>
           <button class="cat-btn" id="filter-bottom" onclick="filterWardrobe('bottom')">👖 سفلي</button>
           <button class="cat-btn" id="filter-shoes" onclick="filterWardrobe('shoes')">👟 أحذية</button>
-          <button class="cat-btn" id="filter-accessory" onclick="filterWardrobe('accessory')">⌚ أخرى</button>
+          <button class="cat-btn" id="filter-accessory" onclick="filterWardrobe('accessory')">🧥 جاكت / أخرى</button>
         </div>
 
         <div id="wardrobe-grid-container" class="wardrobe-grid"></div>
@@ -782,7 +802,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <h3 style="margin: 0; color:var(--text);">📜 سجل الإطلالات</h3>
         </div>
-        
+
         <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:14px;" id="history-filters-container">
           <button class="history-filter-btn active" id="hist-filter-all" onclick="filterHistory('all')">الكل 🗂️</button>
           <button class="history-filter-btn" id="hist-filter-Church" onclick="filterHistory('Church')">⛪ الكنيسة</button>
@@ -800,21 +820,21 @@
     <div id="tab-recovery" class="tab-content">
       <h2 style="margin-top: 0;">🛡️ رحلة التعافي والتحكم بالذات</h2>
 
-      <div class="card" style="text-align:center; background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(30, 41, 59, 0.9)); border-color: rgba(16, 185, 129, 0.4);">
+      <div class="card" style="text-align:center; background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(13, 31, 38, 0.95)); border-color: rgba(45, 212, 191, 0.35);">
         <div style="font-size:0.9rem; color:var(--subtext);">عدد أيام التعافي المستمر</div>
-        <div style="font-size:3.8rem; font-weight:bold; color:var(--accent); margin:6px 0;" id="streak-days-count">0</div>
+        <div style="font-size:3.8rem; font-weight:bold; color:var(--primary); margin:6px 0;" id="streak-days-count">0</div>
         <div style="font-size:0.85rem; color:var(--text); font-weight:bold; margin-top: 4px;" id="streak-motivation">كل يوم ممتنع فيه هو انتصار لكرامتك وقوتك! 💪</div>
       </div>
 
       <div class="card">
-        <h3 style="margin: 0 0 8px 0; color:var(--accent); font-size:1rem;">🏅 أوسمة الإنجاز والبطولة</h3>
+        <h3 style="margin: 0 0 8px 0; color:var(--primary); font-size:1rem;">🏅 أوسمة الإنجاز والبطولة</h3>
         <div style="font-size:0.75rem; color:var(--subtext); margin-bottom:10px;">تنفتح الأوسمة تلقائياً كلما تقدمت في رحلة انتصارك:</div>
         <div class="badges-grid" id="badges-container"></div>
       </div>
 
-      <div class="card" style="border-color: rgba(99, 102, 241, 0.35);">
+      <div class="card" style="border-color: rgba(56, 189, 248, 0.35);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h3 style="margin: 0; color:var(--primary); font-size:1rem;">🧠 مسببات السقوط وخطط المواجهة</h3>
+          <h3 style="margin: 0; color:var(--accent); font-size:1rem;">🧠 مسببات السقوط وخطط المواجهة</h3>
           <span class="save-status-badge" id="recovery-notes-status">محفوظ ✓</span>
         </div>
 
@@ -824,12 +844,12 @@
         </div>
 
         <div style="margin-bottom: 12px;">
-          <label style="display:block; font-size:0.85rem; font-weight:bold; color:var(--accent); margin-bottom:6px;">🛡️ حاجات تساعدني معملش العادة (خطة الطوارئ)</label>
+          <label style="display:block; font-size:0.85rem; font-weight:bold; color:var(--primary); margin-bottom:6px;">🛡️ حاجات تساعدني معملش العادة (خطة الطوارئ)</label>
           <textarea id="recovery-coping-input" rows="3" placeholder="مثال: أقوم أغير مكاني فوراً، أغسل وشي أو أخد شاور، أخرج أتمشى، أفتكر هدفي ومستقبلي..." oninput="saveRecoveryNotes()"></textarea>
         </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <button class="add-btn" onclick="saveRecoveryNotes(true)" style="background:var(--accent); padding:10px; font-size:0.85rem;">حفظ الملاحظات 💾</button>
+          <button class="add-btn" onclick="saveRecoveryNotes(true)" style="padding:10px; font-size:0.85rem;">حفظ الملاحظات 💾</button>
           <button onclick="clearRecoveryNotes()" style="background:none; border:none; color:var(--subtext); font-size:0.75rem; cursor:pointer; text-decoration:underline; white-space:nowrap;">مسح الكل</button>
         </div>
       </div>
@@ -837,7 +857,7 @@
       <div class="card" style="display:flex; justify-content:space-around; text-align:center;">
         <div>
           <div style="font-size:0.8rem; color:var(--subtext);">🏆 أعلى رقم قياسي غير مسبوق</div>
-          <div style="font-size:1.2rem; font-weight:bold; color:var(--primary); margin-top:4px;" id="best-streak-count">0 يوم</div>
+          <div style="font-size:1.2rem; font-weight:bold; color:var(--accent); margin-top:4px;" id="best-streak-count">0 يوم</div>
         </div>
         <div>
           <div style="font-size:0.8rem; color:var(--subtext);">📅 تاريخ بداية التحدي</div>
@@ -857,7 +877,7 @@
     <div id="tab-english" class="tab-content">
       <h2 style="margin-top: 0;">🇬🇧 تتبع تعلم الإنجليزية</h2>
 
-      <div class="card" style="text-align: center; background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(30, 41, 59, 0.9)); border-color: rgba(99, 102, 241, 0.3);">
+      <div class="card" style="text-align: center; background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(13, 31, 38, 0.95)); border-color: rgba(45, 212, 191, 0.32);">
         <div style="font-size: 0.9rem; color: var(--subtext);">استمرارية تعلم اللغة</div>
         <div style="font-size: 3.2rem; font-weight: bold; color: var(--primary); margin: 6px 0;" id="english-streak-count">0</div>
         <div style="font-size: 0.85rem; color: var(--text); font-weight: bold;">أيام تعلم متتالية! 🎯</div>
@@ -866,8 +886,8 @@
       <div class="card" style="text-align: center;">
         <h3 style="margin: 0 0 8px 0; font-size: 1rem; color: var(--text);">⏱️ هدف اليوم (30 دقيقة)</h3>
         <div style="font-size: 0.8rem; color: var(--subtext); margin-bottom: 16px;" id="english-today-label">تاريخ اليوم: ...</div>
-        
-        <button id="english-check-btn" onclick="toggleEnglishToday()" class="add-btn" style="padding: 14px; font-size: 1rem; background: var(--primary);">
+
+        <button id="english-check-btn" onclick="toggleEnglishToday()" class="add-btn" style="padding: 14px; font-size: 1rem;">
           ⏳ لم أتمم 30 دقيقة اليوم
         </button>
       </div>
@@ -882,17 +902,16 @@
     <div id="tab-jesus" class="tab-content">
       <h2 style="margin-top: 0;">✝️ رحلة الشركة مع يسوع</h2>
 
-      <div class="card" style="text-align:center; background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(30, 41, 59, 0.9)); border-color: rgba(16, 185, 129, 0.4);">
+      <div class="card" style="text-align:center; background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(13, 31, 38, 0.95)); border-color: rgba(45, 212, 191, 0.35);">
         <div style="font-size:0.9rem; color:var(--subtext);">عدد أسابيع الثبات المستمر</div>
-        <div style="font-size:3.8rem; font-weight:bold; color:var(--accent); margin:6px 0;" id="jesus-weeks-count">0</div>
+        <div style="font-size:3.8rem; font-weight:bold; color:var(--primary); margin:6px 0;" id="jesus-weeks-count">0</div>
         <div style="font-size:0.85rem; color:var(--text); font-weight:bold;" id="jesus-motivation">كل أسبوع بتثبت فيه هو نور وبركة في طريقك! 🙏</div>
       </div>
 
-      <!-- أهداف اليوم الروحية والتناول الأسبوعي -->
-      <div class="card" style="border-color: rgba(16, 185, 129, 0.35);">
+      <div class="card" style="border-color: rgba(20, 184, 166, 0.35);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h3 style="margin: 0; color:var(--accent); font-size:1rem;">🕊️ أهداف اليوم الروحية</h3>
-          <span style="font-size:0.78rem; font-weight:bold; color:var(--primary);" id="jesus-daily-goals-progress">0/3 مكتملة</span>
+          <h3 style="margin: 0; color:var(--primary); font-size:1rem;">🕊️ أهداف اليوم الروحية</h3>
+          <span style="font-size:0.78rem; font-weight:bold; color:var(--accent);" id="jesus-daily-goals-progress">0/3 مكتملة</span>
         </div>
         <div style="font-size:0.78rem; color:var(--subtext); margin-bottom:12px;">
           تاريخ اليوم المحدد: <span id="jesus-goals-date-label" style="color:var(--text); font-weight:bold;"></span>
@@ -929,36 +948,36 @@
           <div class="spiritual-stats-grid">
             <div class="spiritual-stat-box">
               <div style="font-size:0.74rem; color:var(--subtext);">🌅 باكر</div>
-              <div style="font-size:0.95rem; font-weight:bold; color:var(--accent); margin-top:3px;" id="stat-week-dawn">0/7</div>
+              <div style="font-size:0.95rem; font-weight:bold; color:var(--primary); margin-top:3px;" id="stat-week-dawn">0/7</div>
             </div>
             <div class="spiritual-stat-box">
               <div style="font-size:0.74rem; color:var(--subtext);">🌙 النوم</div>
-              <div style="font-size:0.95rem; font-weight:bold; color:var(--accent); margin-top:3px;" id="stat-week-night">0/7</div>
+              <div style="font-size:0.95rem; font-weight:bold; color:var(--primary); margin-top:3px;" id="stat-week-night">0/7</div>
             </div>
             <div class="spiritual-stat-box">
               <div style="font-size:0.74rem; color:var(--subtext);">📖 الإنجيل</div>
-              <div style="font-size:0.95rem; font-weight:bold; color:var(--accent); margin-top:3px;" id="stat-week-bible">0/7</div>
+              <div style="font-size:0.95rem; font-weight:bold; color:var(--primary); margin-top:3px;" id="stat-week-bible">0/7</div>
             </div>
           </div>
         </div>
       </div>
 
       <div class="card">
-        <h3 style="margin: 0 0 8px 0; color:var(--accent); font-size:1rem;">🏅 أوسمة الثبات والاستمرارية</h3>
+        <h3 style="margin: 0 0 8px 0; color:var(--primary); font-size:1rem;">🏅 أوسمة الثبات والاستمرارية</h3>
         <div style="font-size:0.75rem; color:var(--subtext); margin-bottom:10px;">تنفتح الأوسمة تلقائياً كلما تقدمت في رحلتك:</div>
         <div class="badges-grid" id="jesus-badges-container"></div>
       </div>
 
-      <div class="card" style="border-color: rgba(99, 102, 241, 0.35);">
+      <div class="card" style="border-color: rgba(56, 189, 248, 0.35);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h3 style="margin: 0; color:var(--primary); font-size:1rem;">📝 ملاحظات وتأملات</h3>
+          <h3 style="margin: 0; color:var(--accent); font-size:1rem;">📝 ملاحظات وتأملات</h3>
           <span class="save-status-badge" id="jesus-notes-status">محفوظ ✓</span>
         </div>
 
         <textarea id="jesus-notes-input" rows="4" placeholder="اكتب هنا آية، تأمل، صلاة، أو أي ملاحظة حابب تفتكرها..." oninput="saveJesusNotes()"></textarea>
 
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px;">
-          <button class="add-btn" onclick="saveJesusNotes(true)" style="background:var(--accent); padding:10px; font-size:0.85rem;">حفظ الملاحظات 💾</button>
+          <button class="add-btn" onclick="saveJesusNotes(true)" style="padding:10px; font-size:0.85rem;">حفظ الملاحظات 💾</button>
           <button onclick="clearJesusNotes()" style="background:none; border:none; color:var(--subtext); font-size:0.75rem; cursor:pointer; text-decoration:underline; white-space:nowrap;">مسح الملاحظات</button>
         </div>
       </div>
@@ -966,7 +985,7 @@
       <div class="card" style="display:flex; justify-content:space-around; text-align:center;">
         <div>
           <div style="font-size:0.8rem; color:var(--subtext);">🏆 أعلى رقم قياسي غير مسبوق</div>
-          <div style="font-size:1.2rem; font-weight:bold; color:var(--primary); margin-top:4px;" id="jesus-best-count">0 أسبوع</div>
+          <div style="font-size:1.2rem; font-weight:bold; color:var(--accent); margin-top:4px;" id="jesus-best-count">0 أسبوع</div>
         </div>
         <div>
           <div style="font-size:0.8rem; color:var(--subtext);">📅 تاريخ بداية التحدي</div>
@@ -990,37 +1009,21 @@
         <h3 style="margin: 0 0 10px 0; font-size: 1rem; color: var(--text);">📅 تحديد اليوم وتسجيله يدوياً</h3>
         <div style="font-size: 0.8rem; color: var(--subtext); margin-bottom: 8px;">اختر اليوم اللي عايز تنسب ليه الإنجاز أو تسجله بنفسك:</div>
         <input type="date" id="bank-target-date" class="date-picker-input" style="width: 100%; margin-bottom: 10px;" onchange="changeBankTargetDate(this.value)">
-        <button id="bank-manual-log-btn" onclick="toggleBankDateLog()" class="add-btn" style="padding: 12px; font-size: 0.95rem; background: var(--accent);">
+        <button id="bank-manual-log-btn" onclick="toggleBankDateLog()" class="add-btn" style="padding: 12px; font-size: 0.95rem;">
           ✅ تسجيل هذا اليوم يدوياً
         </button>
       </div>
 
-      <div class="card" style="text-align: center;">
-        <h3 style="margin: 0 0 8px 0; font-size: 1rem; color: var(--text);">⏱️ ساعة مذاكرة الإنجليزي (60 دقيقة)</h3>
-        <div style="font-size: 0.8rem; color: var(--subtext); margin-bottom: 12px;" id="bank-today-label">اليوم المختار: ...</div>
-
-        <div class="timer-display" id="bank-timer-display">60:00</div>
-        <div style="display:flex; gap:8px; justify-content:center; margin-bottom:6px; flex-wrap:wrap;">
-          <button id="bank-timer-toggle-btn" onclick="toggleBankTimer()" class="add-btn" style="width:auto; padding:8px 16px; background:rgba(16, 185, 129, 0.2); border:1px solid var(--accent); color:var(--text);">
-            ▶️ بدء الساعة
-          </button>
-          <button onclick="resetBankTimer()" style="background:rgba(15, 23, 42, 0.7); border:1px solid var(--card-border); color:var(--subtext); padding:8px 14px; border-radius:12px; font-weight:bold; cursor:pointer; font-size:0.8rem;">
-            ↺ إعادة
-          </button>
-        </div>
-        <div id="bank-auto-status" style="font-size:0.78rem; color:var(--accent); font-weight:bold; margin-top:8px;"></div>
-      </div>
-
-      <div class="card" style="border-color: rgba(99, 102, 241, 0.35);">
+      <div class="card" style="border-color: rgba(56, 189, 248, 0.35);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h3 style="margin: 0; color:var(--primary); font-size:1rem;">📝 ملاحظات المذاكرة</h3>
+          <h3 style="margin: 0; color:var(--accent); font-size:1rem;">📝 ملاحظات المذاكرة</h3>
           <span class="save-status-badge" id="bank-notes-status">محفوظ ✓</span>
         </div>
 
         <textarea id="bank-notes-input" rows="3" placeholder="اكتب مصطلحات، قواعد، أو أسئلة إنترفيو بنك مصر اللي راجعتها..." oninput="saveBankNotes()"></textarea>
 
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px;">
-          <button class="add-btn" onclick="saveBankNotes(true)" style="background:var(--accent); padding:10px; font-size:0.85rem;">حفظ الملاحظات 💾</button>
+          <button class="add-btn" onclick="saveBankNotes(true)" style="padding:10px; font-size:0.85rem;">حفظ الملاحظات 💾</button>
           <button onclick="clearBankNotes()" style="background:none; border:none; color:var(--subtext); font-size:0.75rem; cursor:pointer; text-decoration:underline; white-space:nowrap;">مسح الملاحظات</button>
         </div>
       </div>
@@ -1037,7 +1040,7 @@
 
       <div class="card">
         <h3 style="margin: 0 0 10px 0; color:var(--primary);">📉 راصد ومقلل المصاريف اليومية</h3>
-        
+
         <div style="display:flex; gap:8px; margin-bottom:8px;">
           <input type="number" id="expense-amount" placeholder="المبلغ (جنيه)" style="flex:1;">
           <select id="expense-cat" style="flex:1;">
@@ -1051,34 +1054,34 @@
 
         <button class="add-btn" onclick="addExpense()" style="padding:10px;">تسجيل المصروف ➕</button>
 
-        <div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.5); padding: 8px 12px; border-radius: 12px; border: 1px solid var(--card-border);">
+        <div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; background: rgba(7, 19, 24, 0.55); padding: 8px 12px; border-radius: 12px; border: 1px solid var(--card-border);">
           <span style="font-size: 0.8rem; color: var(--subtext); font-weight: bold;">🗓️ الشهر المعروض:</span>
           <select id="expense-month-filter" style="width: auto; padding: 6px 12px; font-size: 0.85rem;" onchange="renderFinanceTab()"></select>
         </div>
 
-        <div style="margin-top:10px; background:rgba(15, 23, 42, 0.5); padding:12px; border-radius:12px; border:1px solid var(--card-border);">
+        <div style="margin-top:10px; background:rgba(7, 19, 24, 0.55); padding:12px; border-radius:12px; border:1px solid var(--card-border);">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span style="font-size:0.85rem; color:var(--subtext);">إجمالي مصاريف هذا الشهر:</span>
-            <span style="font-weight:bold; color:var(--accent); font-size:1.1rem;" id="month-total-expense">0 ج.م</span>
+            <span style="font-weight:bold; color:var(--primary); font-size:1.1rem;" id="month-total-expense">0 ج.م</span>
           </div>
         </div>
 
         <div style="margin-top: 16px;">
           <h4 style="margin: 0 0 8px 0; font-size: 0.9rem; color: var(--text);">📋 تفاصيل وسجل المصاريف:</h4>
-          <div id="expense-summary-box" style="margin-bottom: 12px; font-size: 0.8rem; color: var(--subtext); background: rgba(99, 102, 241, 0.08); padding: 10px; border-radius: 10px; border: 1px solid var(--card-border);">
+          <div id="expense-summary-box" style="margin-bottom: 12px; font-size: 0.8rem; color: var(--subtext); background: rgba(20, 184, 166, 0.08); padding: 10px; border-radius: 10px; border: 1px solid var(--card-border);">
             جاري حساب التجميعات...
           </div>
           <div id="expenses-list-container" style="max-height: 220px; overflow-y: auto;"></div>
         </div>
       </div>
 
-      <div class="card" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(99, 102, 241, 0.15)); border-color: rgba(16, 185, 129, 0.3);">
-        <h3 style="margin: 0 0 8px 0; color:var(--accent);">🤖 الموجه الذكي للسيولة والادخار</h3>
+      <div class="card" style="background: linear-gradient(135deg, rgba(20, 184, 166, 0.16), rgba(56, 189, 248, 0.16)); border-color: rgba(45, 212, 191, 0.3);">
+        <h3 style="margin: 0 0 8px 0; color:var(--primary);">🤖 الموجه الذكي للسيولة والادخار</h3>
         <div style="font-size:0.8rem; color:var(--subtext); margin-bottom:10px;">ادخل السيولة الزائدة لديك لتلقي التوزيع المالي الأمثل حسب معطيات السوق الحالية:</div>
-        
+
         <div style="display:flex; gap:8px; margin-bottom:10px;">
           <input type="number" id="surplus-amount" placeholder="أدخل المبلغ الفائض..." style="flex:1;">
-          <button class="add-btn" onclick="calculateSmartAllocation()" style="width:auto; background:var(--accent); white-space:nowrap;">تحليل وتوزيع 💡</button>
+          <button class="add-btn" onclick="calculateSmartAllocation()" style="width:auto; white-space:nowrap;">تحليل وتوزيع 💡</button>
         </div>
 
         <div id="allocation-result" style="display:none; margin-top:12px;"></div>
@@ -1114,7 +1117,7 @@
           <div class="input-group" style="margin-top:0;">
             <input type="text" id="plan-title-input" placeholder="اكتب خطة أو هدف عايز تمشي فيه...">
             <input type="text" id="plan-next-input" placeholder="الخطوة الجاية البسيطة (اختياري)...">
-            <button class="add-btn" onclick="addPlanItem()" style="padding:11px; font-size:0.9rem; background:var(--accent);">حفظ الخطة</button>
+            <button class="add-btn" onclick="addPlanItem()" style="padding:11px; font-size:0.9rem;">حفظ الخطة</button>
           </div>
         </div>
 
@@ -1144,22 +1147,22 @@
       <div class="card" style="display: grid; grid-template-columns: 1fr; gap: 10px; text-align: center;">
         <div>
           <div style="font-size:0.8rem; color:var(--subtext);">سجل تعافي العادة</div>
-          <div style="font-size:1.5rem; font-weight:bold; color:var(--accent);" id="total-recovery-streak">0</div>
+          <div style="font-size:1.5rem; font-weight:bold; color:var(--primary);" id="total-recovery-streak">0</div>
         </div>
       </div>
 
-      <div class="card" style="background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3);">
-        <h3 style="margin: 0 0 8px 0; color: var(--accent);">💾 النسخ الاحتياطي للبيانات</h3>
+      <div class="card" style="background: rgba(20, 184, 166, 0.12); border-color: rgba(45, 212, 191, 0.32);">
+        <h3 style="margin: 0 0 8px 0; color: var(--primary);">💾 النسخ الاحتياطي للبيانات</h3>
         <div style="font-size:0.8rem; color:var(--subtext); margin-bottom:10px;">احفظ أهدافك وبياناتك واسترجعها في أي وقت:</div>
         <div style="display:flex; gap:8px;">
-          <button class="add-btn" style="flex:1; background:var(--accent); padding:12px;" onclick="exportData()">تصدير نسخة 📥</button>
-          <button class="add-btn" style="flex:1; background:var(--primary); padding:12px;" onclick="document.getElementById('import-file').click()">استرجاع 📤</button>
+          <button class="add-btn" style="flex:1; padding:12px;" onclick="exportData()">تصدير نسخة 📥</button>
+          <button class="add-btn" style="flex:1; background:var(--accent); padding:12px;" onclick="document.getElementById('import-file').click()">استرجاع 📤</button>
           <input type="file" id="import-file" style="display:none;" onchange="importData(event)">
         </div>
       </div>
 
-      <div class="card" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(30, 41, 59, 0.85));">
-        <h3 style="margin: 0 0 10px 0; color:var(--primary);">📈 التقرير الشهري الشامل</h3>
+      <div class="card" style="background: linear-gradient(135deg, rgba(20, 184, 166, 0.14), rgba(13, 31, 38, 0.9));">
+        <h3 style="margin: 0 0 10px 0; color:var(--accent);">📈 التقرير الشهري الشامل</h3>
         <div style="font-size:0.85rem; line-height:1.6;" id="monthly-analytics-content">
           جاري تحميل الإحصائيات...
         </div>
@@ -1282,7 +1285,7 @@
     if (!Array.isArray(planningData.decisions)) planningData.decisions = [];
     if (!Array.isArray(planningData.plans)) planningData.plans = [];
     if (!Array.isArray(planningData.ideas)) planningData.ideas = [];
-    
+
     let recoveryData = JSON.parse(localStorage.getItem('life_app_recovery_data')) || { startDate: "2026-10-18", bestDays: 0, bestStart: "2026-10-18" };
     if (!recoveryData.startDate) {
       recoveryData.startDate = "2026-10-18";
@@ -1352,32 +1355,11 @@
       jesusData.bestWeeks = 0;
     }
 
-    const dailyWisdoms = [
-      { word: "التركيز والوضوح", type: "حكمة في تطوير الذات", def: "القدرة على توجيه انتباهك وإرادتك نحو الهدف الأساسي دون التشتت.", example: "حافظ على تركيزك على الأهداف طويلة المدى بدلاً من المشتتات المؤقتة." },
-      { word: "الانضباط الذاتي", type: "سر النجاح والاستمرارية", def: "فعل ما يجب عليك فعله بغض النظر عن رغبتك المؤقتة في عدم فعله.", example: "الانضباط هو الجسر بين أهدافك والإنجاز الحقيقي." },
-      { word: "إدارة الوقت والسيولة", type: "حكمة مالية وعملية", def: "كل دقيقة وكل جنيه تنفقه بوعي هو استثمار في حريتك المستقبلية.", example: "التحكم في المصاريف اليومية يصنع فارقاً هائلاً على المدى الطويل." },
-      { word: "الثبات والصبر", type: "قوة إرادة داخلية", def: "الصعوبات التي تواجهها اليوم هي التي تبني صلابتك وقوتك غداً.", example: "لا تتوقف عندما تتعب، توقف عندما تنتهي من المهمة بنجاح." },
-      { word: "التطوير المستمر", type: "قاعدة التطور 1%", def: "تحسين نفسك بنسبة بسيطة كل يوم يمنحك نتائج مذهلة مع مرور الوقت.", example: "خطوة صغيرة يومياً تقربك أمیالاً من قمة نجاحك." },
-      { word: "قوة العادة", type: "أسلوب حياة متوازن", def: "الأفعال الصغيرة المتكررة تصنع هويتك ومستقبلك بالكامل.", example: "اختر عادتك اليومية بحكمة، فهي التي ستحدد شكل حياتك." },
-      { word: "السلام الداخلي واليقظة", type: "تطوير الذات والهدوء", def: "الهدوء النفسي يمنحك القدرة على اتخاذ قرارات صحيحة وصائبة.", example: "امنح عقلك قسطاً من الهدوء لتستعيد طاقتك ونشاطك." }
-    ];
-
-    function updateDailyWisdom() {
-      const dateObj = new Date(currentDate);
-      const dayOfYear = Math.floor((dateObj - new Date(dateObj.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
-      const wisdom = dailyWisdoms[dayOfYear % dailyWisdoms.length];
-
-      document.getElementById('vocab-date').innerText = currentDate;
-      document.getElementById('vocab-word').innerText = wisdom.word;
-      document.getElementById('vocab-type').innerText = `• ${wisdom.type}`;
-      document.getElementById('vocab-def').innerText = wisdom.def;
-      document.getElementById('vocab-example').innerText = `"${wisdom.example}"`;
-    }
-
     function refreshOutfitTabUI() {
       document.getElementById('outfit-date-label').innerText = currentDate;
       renderCurrentDaySessions();
       renderUnwornSuggestions();
+      renderColorHarmonySuggestions();
       renderWardrobe();
       renderOutfitHistory();
       renderOutfitInsights();
@@ -1403,7 +1385,6 @@
 
       if (tabName === 'home') {
         document.getElementById('tab-home').classList.add('active');
-        updateDailyWisdom();
       } else if (tabName === 'diet') {
         document.getElementById('tab-diet').classList.add('active');
         renderDietTab();
@@ -1439,7 +1420,6 @@
       applyTimeBasedTheme();
       document.getElementById('selected-date').value = currentDate;
       document.getElementById('display-date-label').innerText = currentDate;
-      updateDailyWisdom();
     }
 
     function changeDate(newDate) {
@@ -1452,7 +1432,6 @@
         document.getElementById('outfit-date-label').innerText = currentDate;
       }
       renderDietTab();
-      updateDailyWisdom();
       renderEnglishTab();
       renderJesusTab();
       renderBankTab();
@@ -1468,24 +1447,92 @@
         document.getElementById('outfit-date-label').innerText = currentDate;
       }
       renderDietTab();
-      updateDailyWisdom();
       renderEnglishTab();
       renderJesusTab();
       renderBankTab();
     }
 
+    function getSmartFastingStatus(dateStr) {
+      const ref = new Date((dateStr || getLocalDateString(0)) + 'T00:00:00');
+      const year = ref.getFullYear();
+
+      const startOfDay = (y, m, d) => new Date(y, m - 1, d);
+      const diffDays = (a, b) => Math.max(0, Math.round((b - a) / (1000 * 60 * 60 * 24)));
+
+      // صوم الميلاد المجيد: 25 نوفمبر -> 6 يناير (يعبر السنة)
+      const nativityStartPrev = startOfDay(year - 1, 11, 25);
+      const nativityEndCurr = startOfDay(year, 1, 6);
+      const nativityStartCurr = startOfDay(year, 11, 25);
+      const nativityEndNext = startOfDay(year + 1, 1, 6);
+
+      if (ref >= nativityStartPrev && ref <= nativityEndCurr) {
+        const rem = diffDays(ref, nativityEndCurr);
+        return {
+          name: 'صوم الميلاد المجيد (جاري الآن)',
+          detail: rem === 0 ? '🕊️ اليوم آخر يوم في الصوم (ينتهي 6/1)' : `🕊️ بدأ بالفعل وينتهي 6/1 — متبقي ${rem} ${rem === 1 ? 'يوم' : 'أيام'}`
+        };
+      }
+
+      if (ref >= nativityStartCurr && ref <= nativityEndNext) {
+        const rem = diffDays(ref, nativityEndNext);
+        return {
+          name: 'صوم الميلاد المجيد (جاري الآن)',
+          detail: `🕊️ بدأ بالفعل وينتهي 6/1 — متبقي ${rem} ${rem === 1 ? 'يوم' : 'أيام'}`
+        };
+      }
+
+      // مواعيد صيامات سنوية تقريبية للتنقل التلقائي بعد 6/1
+      const upcoming = [
+        { name: 'صوم يونان', start: startOfDay(year, 2, 16), end: startOfDay(year, 2, 18) },
+        { name: 'الصوم الكبير', start: startOfDay(year, 3, 2), end: startOfDay(year, 4, 25) },
+        { name: 'صوم الرسل', start: startOfDay(year, 6, 22), end: startOfDay(year, 7, 11) },
+        { name: 'صوم السيدة العذراء', start: startOfDay(year, 8, 7), end: startOfDay(year, 8, 21) },
+        { name: 'صوم الميلاد المجيد', start: nativityStartCurr, end: nativityEndNext }
+      ];
+
+      for (const f of upcoming) {
+        if (ref >= f.start && ref <= f.end) {
+          const rem = diffDays(ref, f.end);
+          return {
+            name: `${f.name} (جاري الآن)`,
+            detail: `🕊️ ينتهي في ${f.end.getMonth() + 1}/${f.end.getDate()} — متبقي ${rem} ${rem === 1 ? 'يوم' : 'أيام'}`
+          };
+        }
+        if (ref < f.start) {
+          const rem = diffDays(ref, f.start);
+          return {
+            name: f.name,
+            detail: `📅 يبدأ في ${f.start.getMonth() + 1}/${f.start.getDate()} (بعد ${rem} ${rem === 1 ? 'يوم' : 'أيام'})`
+          };
+        }
+      }
+
+      return {
+        name: 'صوم الميلاد المجيد',
+        detail: '📅 يبدأ 25 نوفمبر وينتهي 6/1'
+      };
+    }
+
     function renderDietTab() {
-      const selectedDateObj = new Date(currentDate);
+      const selectedDateObj = new Date(currentDate + 'T00:00:00');
       const dayOfWeek = selectedDateObj.getDay();
       const statusBadge = document.getElementById('diet-day-status');
 
-      if (dayOfWeek === 3 || dayOfWeek === 5) {
+      const fastingInfo = getSmartFastingStatus(currentDate);
+      const isInFastingSeason = fastingInfo.name.includes('جاري الآن');
+
+      if (dayOfWeek === 3 || dayOfWeek === 5 || isInFastingSeason) {
         statusBadge.className = "diet-status-pill pill-fasting";
-        statusBadge.innerHTML = "🌿 صيام نباتي (أكل الكنيسة)";
+        statusBadge.innerHTML = isInFastingSeason ? "🌿 فترة صيام (أكل صيامي)" : "🌿 صيام نباتي (أكل الكنيسة)";
       } else {
         statusBadge.className = "diet-status-pill pill-home";
         statusBadge.innerHTML = "🏠 أكل البيت الصحي";
       }
+
+      const nameEl = document.getElementById('next-fasting-name');
+      const dateEl = document.getElementById('next-fasting-date');
+      if (nameEl) nameEl.innerText = fastingInfo.name;
+      if (dateEl) dateEl.innerText = fastingInfo.detail;
 
       document.getElementById('week-range-label').innerText = `🗓️ الأسبوع الحالي: ${currentWeekKey}`;
       updateWeeklyButtons();
@@ -1515,26 +1562,26 @@
 
       if (weeklyTracker.takeaway) {
         btnTakeaway.innerText = "Used (1/1) ✅";
-        btnTakeaway.style.background = "var(--accent)";
+        btnTakeaway.style.background = "var(--primary)";
       } else {
         btnTakeaway.innerText = "Not Used (0/1)";
-        btnTakeaway.style.background = "var(--primary)";
+        btnTakeaway.style.background = "var(--accent)";
       }
 
       if (weeklyTracker.soda) {
         btnSoda.innerText = "Used (1/1) ✅";
-        btnSoda.style.background = "var(--accent)";
+        btnSoda.style.background = "var(--primary)";
       } else {
         btnSoda.innerText = "Not Used (0/1)";
-        btnSoda.style.background = "var(--primary)";
+        btnSoda.style.background = "var(--accent)";
       }
 
       if (weeklyTracker.outing) {
         btnOuting.innerText = "Used (1/1) ✅";
-        btnOuting.style.background = "var(--accent)";
+        btnOuting.style.background = "var(--primary)";
       } else {
         btnOuting.innerText = "Not Used (0/1)";
-        btnOuting.style.background = "var(--primary)";
+        btnOuting.style.background = "var(--accent)";
       }
     }
 
@@ -1577,7 +1624,7 @@
           canvas.height = height;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, width, height);
-          
+
           const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
           callback(dataUrl);
         };
@@ -1603,16 +1650,14 @@
           input.value = '';
           fileInput.value = '';
           document.getElementById('image-file-name').innerText = '';
-          renderWardrobe();
-          renderUnwornSuggestions();
+          refreshOutfitTabUI();
           alert('تم حفظ القطعة بصورتها بنجاح! 🎉');
         });
       } else {
         myWardrobe.push({ text: val, cat: catSelect.value, img: '' });
         localStorage.setItem('life_app_my_wardrobe_with_images', JSON.stringify(myWardrobe));
         input.value = '';
-        renderWardrobe();
-        renderUnwornSuggestions();
+        refreshOutfitTabUI();
         alert('تم حفظ القطعة بنجاح! 🎉');
       }
     }
@@ -1638,22 +1683,39 @@
       outfitInput.value = outfitInput.value.trim() === '' ? itemText : `${outfitInput.value} + ${itemText}`;
     }
 
+    function applyHarmonyCombo(firstText, secondText) {
+      const outfitInput = document.getElementById('outfit-input');
+      outfitInput.value = `${firstText} + ${secondText}`;
+      outfitInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
     function deleteWardrobeItem(realIndex, e) {
       e.stopPropagation();
       if (confirm('هل تريد حذف هذه القطعة من دولابك؟')) {
         myWardrobe.splice(realIndex, 1);
         localStorage.setItem('life_app_my_wardrobe_with_images', JSON.stringify(myWardrobe));
-        renderWardrobe();
-        renderUnwornSuggestions();
+        refreshOutfitTabUI();
       }
+    }
+
+    function renderItemThumbnail(item, className) {
+      if (item && item.img) {
+        return `<img src="${item.img}" class="${className}" alt="${escapeHtml(item.text)}">`;
+      }
+      let icon = '👔';
+      if (item && item.cat === 'top') icon = '👕';
+      else if (item && item.cat === 'bottom') icon = '👖';
+      else if (item && item.cat === 'shoes') icon = '👟';
+      else if (item && item.cat === 'accessory') icon = '🧥';
+      return `<div class="${className}" style="display:flex; align-items:center; justify-content:center; font-size:2rem;">${icon}</div>`;
     }
 
     function renderWardrobe() {
       const container = document.getElementById('wardrobe-grid-container');
       container.innerHTML = '';
 
-      const filtered = currentCategoryFilter === 'all' 
-        ? myWardrobe 
+      const filtered = currentCategoryFilter === 'all'
+        ? myWardrobe
         : myWardrobe.filter(item => item.cat === currentCategoryFilter);
 
       if (filtered.length === 0) {
@@ -1667,15 +1729,10 @@
         card.className = 'wardrobe-item-card';
         card.onclick = () => appendToOutfit(item.text);
 
-        let icon = '👔';
-        if (item.cat === 'top') icon = '👕';
-        else if (item.cat === 'bottom') icon = '👖';
-        else if (item.cat === 'shoes') icon = '👟';
-
         card.innerHTML = `
-          ${item.img ? `<img src="${item.img}" class="wardrobe-item-img">` : `<div style="height:90px; display:flex; align-items:center; justify-content:center; font-size:2.5rem; background:rgba(255,255,255,0.03); border-radius:12px; margin-bottom:8px;">${icon}</div>`}
-          <div style="font-size:0.85rem; font-weight:bold; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.text}</div>
-          <span onclick="deleteWardrobeItem(${realIndex}, event)" style="position:absolute; top:6px; left:8px; background:rgba(0,0,0,0.5); color:#f43f5e; padding:2px 6px; border-radius:8px; font-size:0.75rem;">✕</span>
+          ${renderItemThumbnail(item, 'wardrobe-item-img')}
+          <div style="font-size:0.85rem; font-weight:bold; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.text)}</div>
+          <span onclick="deleteWardrobeItem(${realIndex}, event)" style="position:absolute; top:6px; left:8px; background:rgba(0,0,0,0.55); color:#f43f5e; padding:2px 6px; border-radius:8px; font-size:0.75rem;">✕</span>
         `;
         container.appendChild(card);
       });
@@ -1713,22 +1770,14 @@
 
       persistOutfits();
       outfitInput.value = '';
-      renderCurrentDaySessions();
-      renderUnwornSuggestions();
-      renderOutfitHistory();
-      renderOutfitInsights();
+      refreshOutfitTabUI();
     }
 
     function deleteDayOutfitSession(dateStr, sessionId) {
       if (!Array.isArray(allOutfits[dateStr])) return;
       allOutfits[dateStr] = allOutfits[dateStr].filter(s => s.id !== sessionId);
       persistOutfits();
-      if (dateStr === currentDate) {
-        renderCurrentDaySessions();
-      }
-      renderUnwornSuggestions();
-      renderOutfitHistory();
-      renderOutfitInsights();
+      refreshOutfitTabUI();
     }
 
     function clearCurrentOutfitInput() {
@@ -1752,7 +1801,7 @@
             <div class="day-session-row">
               <div style="flex:1;">
                 <span style="font-size:0.78rem; font-weight:bold; color:var(--primary);">${p.icon} ${p.name}</span>
-                <div style="font-size:0.86rem; color:var(--text); margin-top:3px;">👔 ${s.text}</div>
+                <div style="font-size:0.86rem; color:var(--text); margin-top:3px;">👔 ${escapeHtml(s.text)}</div>
               </div>
               <button onclick="deleteDayOutfitSession('${currentDate}', '${s.id}')" style="background:none; border:none; color:#f43f5e; cursor:pointer; font-size:0.85rem; padding:2px 6px;" title="حذف الإطلالة">✕</button>
             </div>
@@ -1806,7 +1855,7 @@
       if (!container) return;
 
       if (myWardrobe.length === 0) {
-        container.innerHTML = `<div style="font-size:0.8rem; color:var(--subtext);">أضف قطعك في الدولاب أولاً عشان نتابع إيه اللي متلبسش.</div>`;
+        container.innerHTML = `<div style="font-size:0.8rem; color:var(--subtext); grid-column:span 2;">أضف قطعك في الدولاب أولاً عشان نتابع إيه اللي متلبسش.</div>`;
         return;
       }
 
@@ -1826,15 +1875,113 @@
 
       const suggestions = ranked.slice(0, 6);
       container.innerHTML = suggestions.map(entry => {
-        const safeName = entry.item.text.replace(/'/g, "\\'");
+        const safeName = entry.item.text.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         const statusLabel = entry.count === 0
           ? 'لم يُلبس بعد'
           : `منذ ${entry.daysAgo} يوم (${entry.lastDate})`;
         return `
-          <button type="button" class="unworn-chip" onclick="appendToOutfit('${safeName}')">
-            <span>+ ${entry.item.text}</span>
-            <span class="unworn-meta">• ${statusLabel}</span>
-          </button>
+          <div class="unworn-photo-card" onclick="appendToOutfit('${safeName}')">
+            ${renderItemThumbnail(entry.item, 'unworn-photo-img')}
+            <div style="font-size:0.78rem; font-weight:bold; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(entry.item.text)}</div>
+            <div class="unworn-meta">${statusLabel}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function detectColorFamily(text) {
+      const t = (text || '').toLowerCase();
+      if (/white|أبيض|ابيض|off white|off-white|أوف وايت|اوف وايت|cream|كريمي|ivory/.test(t)) return 'white';
+      if (/black|أسود|اسود|charcoal|فحمي/.test(t)) return 'black';
+      if (/navy|كحلي|dark blue|أزرق غامق/.test(t)) return 'navy';
+      if (/gray|grey|رمادي|رصاصي|silver/.test(t)) return 'gray';
+      if (/beige|بيج|camel|جملي|tan|khaki|كاكي|brown|بني/.test(t)) return 'earth';
+      if (/green|أخضر|اخضر|olive|زيتي|mint|turquoise|تركواز|teal/.test(t)) return 'green_teal';
+      if (/blue|أزرق|ازرق|denim|جينز|sky|لبني/.test(t)) return 'blue';
+      if (/pink|بينك|rose|red|أحمر|احمر|burgundy|نبيتي|maroon/.test(t)) return 'warm';
+      return 'neutral';
+    }
+
+    function areColorsHarmonious(c1, c2) {
+      const pairs = {
+        white: ['black', 'navy', 'gray', 'earth', 'green_teal', 'blue', 'warm', 'neutral'],
+        black: ['white', 'gray', 'earth', 'green_teal', 'blue', 'warm', 'neutral'],
+        navy: ['white', 'gray', 'earth', 'warm', 'neutral'],
+        gray: ['white', 'black', 'navy', 'green_teal', 'blue', 'warm', 'neutral'],
+        earth: ['white', 'black', 'navy', 'green_teal', 'blue', 'neutral'],
+        green_teal: ['white', 'black', 'gray', 'earth', 'neutral'],
+        blue: ['white', 'black', 'gray', 'earth', 'neutral'],
+        warm: ['white', 'black', 'navy', 'gray', 'neutral'],
+        neutral: ['white', 'black', 'navy', 'gray', 'earth', 'green_teal', 'blue', 'warm']
+      };
+      return (pairs[c1] || []).includes(c2);
+    }
+
+    function renderColorHarmonySuggestions() {
+      const container = document.getElementById('color-harmony-container');
+      if (!container) return;
+
+      if (myWardrobe.length < 2) {
+        container.innerHTML = `<div style="font-size:0.8rem; color:var(--subtext);">أضف قطعتين على الأقل بصورهما في الدولاب عشان يظهر تناسق الألوان.</div>`;
+        return;
+      }
+
+      const tops = myWardrobe.filter(i => i.cat === 'top' || i.cat === 'accessory');
+      const bottoms = myWardrobe.filter(i => i.cat === 'bottom');
+
+      const combos = [];
+      const primaryPool = tops.length ? tops : myWardrobe;
+      const secondaryPool = bottoms.length ? bottoms : myWardrobe;
+
+      for (let i = 0; i < primaryPool.length && combos.length < 4; i++) {
+        const a = primaryPool[i];
+        const ca = detectColorFamily(a.text);
+        for (let j = 0; j < secondaryPool.length; j++) {
+          const b = secondaryPool[j];
+          if (a === b) continue;
+          const cb = detectColorFamily(b.text);
+          if (areColorsHarmonious(ca, cb) || (ca === 'neutral' && cb === 'neutral')) {
+            combos.push({ a, b, label: `${ca} + ${cb}` });
+            break;
+          }
+        }
+      }
+
+      if (combos.length === 0) {
+        combos.push({ a: myWardrobe[0], b: myWardrobe[1], label: 'تنسيق مقترح' });
+      }
+
+      const colorNames = {
+        white: 'أبيض/أوف وايت',
+        black: 'أسود',
+        navy: 'كحلي',
+        gray: 'رمادي',
+        earth: 'بيج/ترابي',
+        green_teal: 'أخضر/تركواز',
+        blue: 'أزرق/جينز',
+        warm: 'دافئ',
+        neutral: 'متناسق'
+      };
+
+      container.innerHTML = combos.map(combo => {
+        const safeA = combo.a.text.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const safeB = combo.b.text.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const parts = combo.label.split(' + ');
+        const tag = `${colorNames[parts[0]] || 'متناسق'} × ${colorNames[parts[1]] || 'متناسق'}`;
+
+        return `
+          <div class="harmony-card" onclick="applyHarmonyCombo('${safeA}', '${safeB}')">
+            <div class="harmony-photos">
+              ${renderItemThumbnail(combo.a, 'harmony-photo')}
+              ${renderItemThumbnail(combo.b, 'harmony-photo')}
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <div style="font-size:0.8rem; font-weight:bold; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                ${escapeHtml(combo.a.text)} + ${escapeHtml(combo.b.text)}
+              </div>
+              <span style="font-size:0.68rem; color:var(--primary); background:rgba(20,184,166,0.14); padding:2px 7px; border-radius:8px; white-space:nowrap;">${tag}</span>
+            </div>
+          </div>
         `;
       }).join('');
     }
@@ -1843,7 +1990,7 @@
       const historyContainer = document.getElementById('outfit-history-container');
       if (!historyContainer) return;
       historyContainer.innerHTML = '';
-      
+
       const sortedDates = Object.keys(allOutfits).sort().reverse();
       if (sortedDates.length === 0) {
         historyContainer.innerHTML = '<div style="color:var(--subtext); font-size:0.85rem; text-align:center;">لا يوجد سجل أطقم.</div>';
@@ -1870,7 +2017,7 @@
           if (outfitText && myWardrobe.length > 0) {
             const parts = outfitText.split('+').map(p => p.trim());
             let matchedImgs = [];
-            
+
             parts.forEach(partName => {
               const foundItem = myWardrobe.find(w => w && w.text && (w.text.toLowerCase() === partName.toLowerCase() || partName.toLowerCase().includes(w.text.toLowerCase())));
               if (foundItem && foundItem.img && !matchedImgs.includes(foundItem.img)) {
@@ -1887,7 +2034,7 @@
           item.className = 'outfit-timeline-card';
           item.innerHTML = `
             <div style="font-size:0.8rem; color:var(--primary); font-weight:bold; display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;">
-              <span style="background:rgba(99, 102, 241, 0.15); padding: 3px 8px; border-radius: 8px; border: 1px solid var(--card-border);">${placeInfo.icon} ${placeInfo.name}</span>
+              <span style="background:rgba(20, 184, 166, 0.16); padding: 3px 8px; border-radius: 8px; border: 1px solid var(--card-border);">${placeInfo.icon} ${placeInfo.name}</span>
               <div style="display:flex; align-items:center; gap:8px;">
                 <span style="color:var(--subtext);">📅 ${date}</span>
                 <button onclick="deleteDayOutfitSession('${date}', '${session.id}')" style="background:none; border:none; color:#f43f5e; cursor:pointer; font-size:0.8rem;" title="حذف">✕</button>
@@ -1895,7 +2042,7 @@
             </div>
             <div class="history-outfit-container">
               ${thumbsHTML}
-              <div style="font-size:0.9rem; color:var(--text); font-weight:600; flex:1; line-height: 1.4;">👔 ${outfitText}</div>
+              <div style="font-size:0.9rem; color:var(--text); font-weight:600; flex:1; line-height: 1.4;">👔 ${escapeHtml(outfitText)}</div>
             </div>
           `;
           historyContainer.appendChild(item);
@@ -1923,7 +2070,7 @@
 
       const countEl = document.getElementById('outfit-total-count');
       const insightsEl = document.getElementById('outfit-insights-content');
-      
+
       if (countEl) countEl.innerText = `${totalSessions} إطلالة في ${daysCount} يوم`;
       if (!insightsEl) return;
 
@@ -1994,10 +2141,10 @@
       if (checkBtn) {
         if (isCompleted) {
           checkBtn.innerText = "✓ تم إتمام 30 دقيقة اليوم بنجاح! 🎉";
-          checkBtn.style.background = "var(--accent)";
+          checkBtn.style.background = "var(--primary)";
         } else {
           checkBtn.innerText = "⏳ لم أتمم 30 دقيقة اليوم (اضغط عند الإتمام ☑️)";
-          checkBtn.style.background = "var(--primary)";
+          checkBtn.style.background = "var(--accent)";
         }
       }
 
@@ -2016,39 +2163,11 @@
           row.className = 'expense-item-row';
           row.innerHTML = `
             <div style="font-size:0.85rem; font-weight:bold; color:var(--text);">📅 ${dateStr}</div>
-            <div style="font-size:0.85rem; color:var(--accent); font-weight:bold;">30 دقيقة ✓</div>
+            <div style="font-size:0.85rem; color:var(--primary); font-weight:bold;">30 دقيقة ✓</div>
           `;
           historyList.appendChild(row);
         });
       }
-    }
-
-    const BANK_DURATION_SECONDS = 60 * 60;
-    let bankTimerState = JSON.parse(localStorage.getItem('life_app_bank_timer_state')) || {
-      remainingSeconds: BANK_DURATION_SECONDS,
-      endTime: null,
-      targetDate: null,
-      isRunning: false,
-      notifiedDone: false
-    };
-    let bankTimerInterval = null;
-
-    function saveBankTimerState() {
-      localStorage.setItem('life_app_bank_timer_state', JSON.stringify(bankTimerState));
-    }
-
-    async function postTimerToServiceWorker(type, payload = {}) {
-      if (!('serviceWorker' in navigator)) return;
-      try {
-        if (navigator.serviceWorker.controller) {
-          navigator.serviceWorker.controller.postMessage({ type, ...payload });
-          return;
-        }
-        const reg = await navigator.serviceWorker.ready;
-        if (reg && reg.active) {
-          reg.active.postMessage({ type, ...payload });
-        }
-      } catch (e) {}
     }
 
     function changeBankTargetDate(newDate) {
@@ -2058,7 +2177,6 @@
       const mainDateLabel = document.getElementById('display-date-label');
       if (mainDateInput) mainDateInput.value = currentDate;
       if (mainDateLabel) mainDateLabel.innerText = currentDate;
-      updateDailyWisdom();
       renderDietTab();
       renderEnglishTab();
       renderJesusTab();
@@ -2088,188 +2206,6 @@
       }
     }
 
-    function syncBankTimerRemaining() {
-      if (bankTimerState.isRunning && bankTimerState.endTime) {
-        const diffSeconds = Math.ceil((bankTimerState.endTime - Date.now()) / 1000);
-        if (diffSeconds > 0) {
-          bankTimerState.remainingSeconds = diffSeconds;
-        } else {
-          bankTimerState.remainingSeconds = 0;
-          bankTimerState.isRunning = false;
-          const completedDate = bankTimerState.targetDate || currentDate || getLocalDateString(0);
-          bankTimerState.endTime = null;
-          saveBankTimerState();
-          onBankTimerCompleted(completedDate, { triggerNotification: !document.hidden });
-        }
-      }
-    }
-
-    function formatBankTimer(secs) {
-      const safeSecs = Math.max(0, secs);
-      const mins = String(Math.floor(safeSecs / 60)).padStart(2, '0');
-      const rem = String(safeSecs % 60).padStart(2, '0');
-      return `${mins}:${rem}`;
-    }
-
-    function updateBankTimerUI() {
-      syncBankTimerRemaining();
-      const displayEl = document.getElementById('bank-timer-display');
-      const toggleBtn = document.getElementById('bank-timer-toggle-btn');
-      const autoStatusEl = document.getElementById('bank-auto-status');
-
-      if (displayEl) displayEl.innerText = formatBankTimer(bankTimerState.remainingSeconds);
-      if (toggleBtn) {
-        toggleBtn.innerText = bankTimerState.isRunning ? '⏸️ إيقاف مؤقت' : '▶️ بدء الساعة';
-      }
-
-      if (autoStatusEl) {
-        if (bankTimerState.isRunning) {
-          autoStatusEl.innerText = '⏳ الساعة تعمل الآن — وعند الانتهاء ستسجل اليوم الذي تحدده بنفسك';
-        } else if (bankTimerState.remainingSeconds === 0 && bankTimerState.notifiedDone) {
-          autoStatusEl.innerText = '✓ انتهت الساعة — اختر اليوم واضغط «تسجيل هذا اليوم يدوياً»';
-        } else {
-          autoStatusEl.innerText = 'التسجيل يدوي بالكامل — أنت من يحدد اليوم الذي يتم تسجيله';
-        }
-      }
-    }
-
-    function playCompletionSound() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        gain.gain.setValueAtTime(0.15, ctx.currentTime);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.45);
-      } catch (e) {}
-    }
-
-    async function sendBankCompletionNotification() {
-      playCompletionSound();
-      if (navigator.vibrate) {
-        navigator.vibrate([250, 120, 250]);
-      }
-
-      const title = 'بنك مصر — انتهت ساعة المذاكرة 🎉';
-      const body = 'أتممت 60 دقيقة من مذاكرة الإنجليزي — ادخل لتحديد اليوم وتسجيله يدوياً.';
-
-      if ('Notification' in window && Notification.permission === 'granted') {
-        if ('serviceWorker' in navigator) {
-          try {
-            const reg = await navigator.serviceWorker.ready;
-            if (reg && typeof reg.showNotification === 'function') {
-              await reg.showNotification(title, {
-                body,
-                icon: './icon.png',
-                badge: './icon.png',
-                tag: 'bank-english-timer',
-                renotify: true,
-                requireInteraction: true,
-                vibrate: [250, 120, 250]
-              });
-              return;
-            }
-          } catch (e) {}
-        }
-        try {
-          new Notification(title, { body, icon: './icon.png', tag: 'bank-english-timer' });
-        } catch (e) {}
-      }
-    }
-
-    function onBankTimerCompleted(completedDateStr, opts = {}) {
-      if (bankTimerInterval) {
-        clearInterval(bankTimerInterval);
-        bankTimerInterval = null;
-      }
-
-      postTimerToServiceWorker('CANCEL_BANK_TIMER');
-
-      if (!bankTimerState.notifiedDone) {
-        bankTimerState.notifiedDone = true;
-        saveBankTimerState();
-        if (opts.triggerNotification) {
-          if (typeof confetti === 'function') {
-            confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 } });
-          }
-          sendBankCompletionNotification();
-        }
-      }
-
-      renderBankTab();
-    }
-
-    function startBankTimerLoop() {
-      if (bankTimerInterval) clearInterval(bankTimerInterval);
-      bankTimerInterval = setInterval(() => {
-        updateBankTimerUI();
-      }, 1000);
-    }
-
-    async function toggleBankTimer() {
-      if ('Notification' in window && Notification.permission === 'default') {
-        try { await Notification.requestPermission(); } catch (e) {}
-      }
-
-      syncBankTimerRemaining();
-
-      if (bankTimerState.isRunning) {
-        bankTimerState.isRunning = false;
-        bankTimerState.endTime = null;
-        if (bankTimerInterval) {
-          clearInterval(bankTimerInterval);
-          bankTimerInterval = null;
-        }
-        await postTimerToServiceWorker('CANCEL_BANK_TIMER');
-        saveBankTimerState();
-        updateBankTimerUI();
-        return;
-      }
-
-      if (bankTimerState.remainingSeconds <= 0) {
-        bankTimerState.remainingSeconds = BANK_DURATION_SECONDS;
-        bankTimerState.notifiedDone = false;
-      }
-
-      const endTime = Date.now() + (bankTimerState.remainingSeconds * 1000);
-      bankTimerState.isRunning = true;
-      bankTimerState.endTime = endTime;
-      bankTimerState.notifiedDone = false;
-      bankTimerState.targetDate = currentDate || getLocalDateString(0);
-      saveBankTimerState();
-
-      await postTimerToServiceWorker('SCHEDULE_BANK_TIMER', {
-        endTime: endTime,
-        targetDate: bankTimerState.targetDate
-      });
-
-      startBankTimerLoop();
-      updateBankTimerUI();
-    }
-
-    async function resetBankTimer() {
-      if (bankTimerInterval) {
-        clearInterval(bankTimerInterval);
-        bankTimerInterval = null;
-      }
-      bankTimerState = {
-        remainingSeconds: BANK_DURATION_SECONDS,
-        endTime: null,
-        targetDate: null,
-        isRunning: false,
-        notifiedDone: false
-      };
-      await postTimerToServiceWorker('CANCEL_BANK_TIMER');
-      saveBankTimerState();
-      updateBankTimerUI();
-    }
-
     function saveBankNotes(showToast = false) {
       const notesEl = document.getElementById('bank-notes-input');
       const statusEl = document.getElementById('bank-notes-status');
@@ -2294,7 +2230,6 @@
     }
 
     function renderBankTab() {
-      const todayLabel = document.getElementById('bank-today-label');
       const targetDateInput = document.getElementById('bank-target-date');
       const manualLogBtn = document.getElementById('bank-manual-log-btn');
       const notesEl = document.getElementById('bank-notes-input');
@@ -2303,21 +2238,19 @@
       if (targetDateInput && document.activeElement !== targetDateInput) {
         targetDateInput.value = currentDate;
       }
-      if (todayLabel) todayLabel.innerText = `اليوم المختار للتسجيل: ${currentDate}`;
 
       const isSelectedLogged = !!bankLogs[currentDate];
       if (manualLogBtn) {
         if (isSelectedLogged) {
           manualLogBtn.innerText = `✓ يوم ${currentDate} مسجل (اضغط لإلغاء التسجيل)`;
-          manualLogBtn.style.background = 'var(--primary)';
+          manualLogBtn.style.background = 'var(--accent)';
         } else {
           manualLogBtn.innerText = `✅ تسجيل يوم ${currentDate} يدوياً`;
-          manualLogBtn.style.background = 'var(--accent)';
+          manualLogBtn.style.background = 'var(--primary)';
         }
       }
 
       if (notesEl && document.activeElement !== notesEl) notesEl.value = bankNotes || '';
-      updateBankTimerUI();
 
       if (historyList) {
         historyList.innerHTML = '';
@@ -2333,7 +2266,7 @@
           row.innerHTML = `
             <div style="font-size:0.85rem; font-weight:bold; color:var(--text);">📅 ${dateStr}</div>
             <div style="display:flex; align-items:center; gap:10px;">
-              <span style="font-size:0.85rem; color:var(--accent); font-weight:bold;">ساعة إنجليزي ✓</span>
+              <span style="font-size:0.85rem; color:var(--primary); font-weight:bold;">مسجل ✓</span>
               <button onclick="deleteBankLoggedDay('${dateStr}')" style="background:none; border:none; color:#f43f5e; cursor:pointer; font-size:0.8rem;" title="حذف">✕</button>
             </div>
           `;
@@ -2469,10 +2402,10 @@
       if (communionBtn) {
         if (communionDone) {
           communionBtn.innerText = '✓ تم التناول هذا الأسبوع (1/1)';
-          communionBtn.style.background = 'var(--accent)';
+          communionBtn.style.background = 'var(--primary)';
         } else {
           communionBtn.innerText = 'لم يتم التناول هذا الأسبوع (0/1) — اضغط للتسجيل';
-          communionBtn.style.background = 'var(--primary)';
+          communionBtn.style.background = 'var(--accent)';
         }
       }
 
@@ -2752,7 +2685,7 @@
               ${item.done ? 'مكتملة ✓' : 'جارية'}
             </span>
           </div>
-          ${item.nextStep ? `<div style="font-size:0.82rem; color:var(--accent); margin-top:6px;">الخطوة الجاية: ${escapeHtml(item.nextStep)}</div>` : ''}
+          ${item.nextStep ? `<div style="font-size:0.82rem; color:var(--primary); margin-top:6px;">الخطوة الجاية: ${escapeHtml(item.nextStep)}</div>` : ''}
           <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:10px;">
             <button class="calm-action-link" onclick="deletePlanItem('${item.id}')">حذف</button>
           </div>
@@ -2871,7 +2804,7 @@
     function populateExpenseMonths() {
       const filterSelect = document.getElementById('expense-month-filter');
       if (!filterSelect) return;
-      
+
       const currentSelected = filterSelect.value;
       let monthsSet = new Set();
       monthsSet.add(currentDate.substring(0, 7));
@@ -2884,7 +2817,7 @@
 
       const sortedMonths = Array.from(monthsSet).sort().reverse();
       filterSelect.innerHTML = '';
-      
+
       sortedMonths.forEach(m => {
         const opt = document.createElement('option');
         opt.value = m;
@@ -2902,7 +2835,7 @@
     function renderFinanceTab() {
       const filterSelect = document.getElementById('expense-month-filter');
       const selectedMonth = filterSelect ? filterSelect.value : currentDate.substring(0, 7);
-      
+
       let total = 0;
       let categoryTotals = {};
 
@@ -2949,7 +2882,7 @@
               <div style="font-size:0.7rem; color:var(--subtext);">📅 ${item.date}</div>
             </div>
             <div style="display:flex; align-items:center; gap:10px;">
-              <span style="font-size:0.9rem; font-weight:bold; color:var(--accent);">${item.amount.toLocaleString()} ج.م</span>
+              <span style="font-size:0.9rem; font-weight:bold; color:var(--primary);">${item.amount.toLocaleString()} ج.م</span>
               <button onclick="deleteExpense(${item.id})" style="background:none; border:none; color:#f43f5e; cursor:pointer; font-size:0.8rem;" title="حذف">✕</button>
             </div>
           `;
@@ -2974,7 +2907,7 @@
       resContainer.style.display = 'block';
       resContainer.innerHTML = `
         <div style="font-weight:bold; font-size:0.9rem; color:var(--text); margin-bottom:8px;">💡 التوجيه الذكي للمبلغ (${val.toLocaleString()} ج.م):</div>
-        
+
         <div class="alloc-box">
           <div style="color: #f59e0b; font-weight:bold; font-size:0.85rem;">🥇 الذهب وحفظ القيمة (40%): ${gold.toLocaleString()} ج.م</div>
           <div style="font-size:0.75rem; color:var(--subtext); margin-top:2px;">للحماية من التضخم وتقلبات أسعار الصرف.</div>
@@ -2986,7 +2919,7 @@
         </div>
 
         <div class="alloc-box">
-          <div style="color: var(--accent); font-weight:bold; font-size:0.85rem;">🏦 سيولة وطوارئ (25%): ${cash.toLocaleString()} ج.م</div>
+          <div style="color: var(--primary); font-weight:bold; font-size:0.85rem;">🏦 سيولة وطوارئ (25%): ${cash.toLocaleString()} ج.م</div>
           <div style="font-size:0.75rem; color:var(--subtext); margin-top:2px;">في حسابات توفير ذات عائد أو صناديق نقدية يومية بالبنك.</div>
         </div>
       `;
@@ -3125,7 +3058,7 @@
 
       const totalRecoveryEl = document.getElementById('total-recovery-streak');
       const monthlyEl = document.getElementById('monthly-analytics-content');
-      
+
       if (totalRecoveryEl) totalRecoveryEl.innerText = recoveryDays;
 
       if (monthlyEl) {
@@ -3191,34 +3124,8 @@
       reader.readAsText(file);
     }
 
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) {
-        postTimerToServiceWorker('CHECK_BANK_TIMER');
-        syncBankTimerRemaining();
-        renderBankTab();
-      }
-    });
-
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.addEventListener('message', (event) => {
-        const data = event.data || {};
-        if (data.type === 'BANK_TIMER_FINISHED') {
-          bankTimerState.remainingSeconds = 0;
-          bankTimerState.isRunning = false;
-          bankTimerState.endTime = null;
-          bankTimerState.notifiedDone = true;
-          saveBankTimerState();
-          renderBankTab();
-        }
-      });
-    }
-
-    syncBankTimerRemaining();
-    if (bankTimerState.isRunning) {
-      startBankTimerLoop();
-    }
-
     initDate();
+    renderDietTab();
     renderRecoveryTab();
     renderJesusTab();
     populateExpenseMonths();
@@ -3230,18 +3137,7 @@
 
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').then((reg) => {
-        if (bankTimerState.isRunning && bankTimerState.endTime) {
-          const targetWorker = reg.active || reg.waiting || reg.installing;
-          if (targetWorker) {
-            targetWorker.postMessage({
-              type: 'SCHEDULE_BANK_TIMER',
-              endTime: bankTimerState.endTime,
-              targetDate: bankTimerState.targetDate || currentDate
-            });
-          }
-        }
-      });
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
   </script>
 </body>
